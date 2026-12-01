@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T22:45:43Z</updated>
+  <updated>2026-12-01T22:51:09Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>DataKit CSV Compare 0.3.0 · CLI and CI</title>
+    <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.3.0</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-labs#check-csv-changes-in-github-actions"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.3.0"/>
+    <updated>2026-12-01T22:51:09Z</updated>
+    <summary>Run the same CSV comparison from a terminal or set up a GitHub Action that checks changed rows by key.</summary>
+  </entry>
   <entry>
     <title>DataKit CSV Compare 0.2.0 · offline edition</title>
     <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.2.0</id>
