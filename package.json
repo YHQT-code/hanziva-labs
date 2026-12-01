@@ -1,0 +1,23 @@
+{
+  "name": "hanziva-csv-key-diff",
+  "version": "0.3.0",
+  "description": "Compare two CSV files by an exact text key and report added, removed, modified, and unchanged records.",
+  "license": "MIT",
+  "homepage": "https://yhqt-code.github.io/hanziva-labs/datakit/compare/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YHQT-code/hanziva-labs.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "csv-key-diff": "./datakit/compare/cli.mjs"
+  },
+  "files": [
+    "datakit/compare/cli.mjs",
+    "datakit/compare/node.mjs",
+    "datakit/compare/parse.mjs",
+    "datakit/compare/compare.mjs"
+  ]
+}

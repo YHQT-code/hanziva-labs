@@ -18,6 +18,35 @@ CSV Compare can download a JSON summary with the four counts. Select **Include r
 
 To develop locally, open `/datakit/compare/` on the server above. Run `node --test datakit/compare/compare.test.mjs` from the repository root. To build the portable edition, run `node datakit/compare/package.mjs ./datakit-csv-compare.html`.
 
+### Run CSV Compare in a terminal
+
+Use Node.js 24 and npm. Run the published tarball directly from the release URL.
+
+```sh
+npm exec --yes --ignore-scripts --package=https://github.com/YHQT-code/hanziva-labs/releases/download/csv-compare-v0.3.0/hanziva-csv-key-diff-0.3.0.tgz -- csv-key-diff --key order_id before.csv after.csv
+```
+
+The default JSON report contains four counts. Pass `--include-rows` to include record keys and changed cell text. Exit status is `0` when the files match by key, `1` when records changed, and `2` for invalid input or usage. The same UTF-8, column, and file limits apply to the browser and command.
+
+### Check CSV changes in GitHub Actions
+
+Add these steps to a job and set the paths and key column to your repository’s inputs. If the CSVs are generated, add the generation step after checkout and before the comparison.
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    persist-credentials: false
+- uses: YHQT-code/hanziva-labs@csv-compare-v0.3.0
+  id: csv-diff
+  with:
+    before: fixtures/orders-before.csv
+    after: fixtures/orders-after.csv
+    key: order_id
+    fail-on-change: true
+```
+
+The action compares only workspace-local files. It publishes the counts `added`, `removed`, `modified`, `unchanged`, and a `changed` flag. Set `fail-on-change` to `true` to fail the step when records differ. Invalid CSV, mismatching columns and invalid keys fail independently of this setting. [Release and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.3.0)
+
 ## Update the catalog
 
 Keep the visible cards and the structured project list in `index.html` in sync when an officially published demo or source link changes. The repository root contains the GitHub Pages site.

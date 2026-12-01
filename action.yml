@@ -1,0 +1,33 @@
+name: DataKit CSV Compare
+description: Compare two CSV files by an exact text key and optionally fail when rows differ.
+author: HANZIVA Labs
+inputs:
+  before:
+    description: Exact workspace-relative path to the earlier CSV file.
+    required: true
+  after:
+    description: Exact workspace-relative path to the later CSV file.
+    required: true
+  key:
+    description: Exact name of the column used to match rows.
+    required: true
+  fail-on-change:
+    description: Set to true to fail when any row is added, removed, or modified.
+    default: 'false'
+outputs:
+  changed:
+    description: Whether any row was added, removed, or modified.
+  added:
+    description: Number of added rows.
+  removed:
+    description: Number of removed rows.
+  modified:
+    description: Number of modified rows.
+  unchanged:
+    description: Number of unchanged rows.
+runs:
+  using: node24
+  main: datakit/compare/action.mjs
+branding:
+  icon: file-text
+  color: blue
