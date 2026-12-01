@@ -102,6 +102,13 @@ h1 {
   color: var(--muted);
 }
 
+.offline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .88rem;
+}
+
 .workspace, .results {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -312,6 +319,38 @@ button {
   font: 700 1.28rem/1.1 var(--mono);
   overflow-wrap: anywhere;
 }
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-block-end: .7rem;
+}
+
+.report-help, .report-status {
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.report-option {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  font-size: .87rem;
+}
+
+.report-option input {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.report-status { flex-basis: 100%; }
 
 .result-table {
   width: 100%;

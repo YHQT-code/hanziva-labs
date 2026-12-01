@@ -12,7 +12,11 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 Compare two local CSV files by a shared key column. The tool preserves leading zeroes and shows changed cells even when rows and columns have been reordered. [Open CSV Compare](https://yhqt-code.github.io/hanziva-labs/datakit/compare/)
 
-To develop locally, open `/datakit/compare/` on the server above. Run `node --test datakit/compare/compare.test.mjs` from the repository root.
+CSV Compare can download a JSON summary with the four counts. Select **Include row keys and changed cell values** before downloading to include the exact matching keys and changed cells.
+
+[Download the single-file edition](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.2.0) and open the HTML in your browser. The file includes the app and can start offline. Use the release checksum to verify the downloaded HTML. [Browser checksum verifier](https://yhqt-code.github.io/hanziva-bundlediff/verify/)
+
+To develop locally, open `/datakit/compare/` on the server above. Run `node --test datakit/compare/compare.test.mjs` from the repository root. To build the portable edition, run `node datakit/compare/package.mjs ./datakit-csv-compare.html`.
 
 ## Update the catalog
 

@@ -35,6 +35,9 @@ const resultRows = byId('result-rows');
 const prevButton = byId('page-prev');
 const nextButton = byId('page-next');
 const pageSummary = byId('page-summary');
+const downloadReport = byId('download-report');
+const includeReportDetails = byId('include-report-details');
+const reportStatus = byId('report-status');
 const counters = Object.keys(STATUS_LABELS).map(key => [key, byId('count-' + key)]);
 
 const newInput = () => ({ table: null, pending: false, error: '', name: '' });
@@ -55,6 +58,12 @@ function clearResults() {
   page = 0;
   results.hidden = true;
   resultRows.replaceChildren();
+  if (downloadReport && includeReportDetails) {
+    downloadReport.disabled = true;
+    includeReportDetails.checked = false;
+    includeReportDetails.disabled = true;
+  }
+  if (reportStatus) reportStatus.textContent = '';
 }
 
 function updateForm() {
@@ -229,12 +238,39 @@ nextButton.addEventListener('click', () => {
   renderPage();
 });
 
+downloadReport?.addEventListener('click', () => {
+  if (!report || !includeReportDetails) return;
+  const withDetails = includeReportDetails.checked;
+  const payload = { format: 'hanziva-csv-compare/v1', counts: report.counts };
+  if (withDetails) {
+    payload.key_column = report.keyColumn;
+    payload.rows = report.rows;
+  }
+
+  const contents = JSON.stringify(payload, null, 2) + '\n';
+  const url = URL.createObjectURL(new Blob([contents], { type: 'application/json;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'csv-compare-report.json';
+  try {
+    document.body.append(link);
+    link.click();
+    if (reportStatus) {
+      reportStatus.textContent = withDetails ? 'JSON report prepared with row details.' : 'Summary JSON prepared with counts only.';
+    }
+  } finally {
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+});
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (compareButton.disabled) return;
   clearResults();
   try {
-    report = compareCSV(input.before.table, input.after.table, keyColumn.value);
+    const key = keyColumn.value;
+    report = { ...compareCSV(input.before.table, input.after.table, key), keyColumn: key };
   } catch (error) {
     setStatus(error.message, true);
     return;
@@ -244,6 +280,10 @@ form.addEventListener('submit', event => {
   statusFilter.value = 'all';
   applyFilter();
   results.hidden = false;
+  if (downloadReport && includeReportDetails) {
+    downloadReport.disabled = false;
+    includeReportDetails.disabled = false;
+  }
   setStatus('Comparison complete.');
 });
 

@@ -28,6 +28,7 @@
     <header class="intro">
       <h1>Compare CSV files by key</h1>
       <p>Find which rows changed, even when the two files are sorted differently. Your files stay in your browser.</p>
+      <a class="offline-link" data-hosted-only href="https://github.com/YHQT-code/hanziva-labs/releases/download/csv-compare-v0.2.0/datakit-csv-compare.html">Download offline HTML</a>
     </header>
 
     <noscript><p class="notice">Enable JavaScript to compare your files in this browser.</p></noscript>
@@ -36,7 +37,7 @@
         <h2 id="inputs-title">Select two CSV files</h2>
         <button class="secondary" type="button" id="load-sample">Load sample</button>
       </div>
-      <p class="limits" id="file-limits">UTF-8 comma-delimited CSV, up to 2 MiB and 20,000 data rows per file.</p>
+      <p class="limits" id="file-limits">UTF-8 comma-delimited CSV, up to 2 MiB, 20,000 data rows, and 100 columns per file.</p>
 
       <div class="file-pair">
         <label class="file-slot">
@@ -89,6 +90,17 @@
         <div class="count count-modified"><dt>Modified</dt><dd id="count-modified">0</dd></div>
         <div class="count count-unchanged"><dt>Unchanged</dt><dd id="count-unchanged">0</dd></div>
       </dl>
+      <div class="report-controls" role="group" aria-label="Comparison report">
+        <div>
+          <p class="report-help" id="report-help">JSON includes totals by default. Details include every row, even when filtered.</p>
+          <label class="report-option">
+            <input type="checkbox" id="include-report-details" aria-describedby="report-help" disabled>
+            <span>Include row keys and changed cell values</span>
+          </label>
+        </div>
+        <button class="secondary" type="button" id="download-report" disabled>Download JSON report</button>
+        <p class="report-status" id="report-status" role="status" aria-atomic="true"></p>
+      </div>
       <table class="result-table">
         <caption class="visually-hidden">Row differences by key</caption>
         <thead>
