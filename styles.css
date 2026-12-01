@@ -166,6 +166,8 @@ h1, h2, h3, p { margin: 0; }
 .tool { display: grid; grid-template-rows: auto 1fr auto; gap: .45rem; padding-block: 1rem .45rem; border-top: 1px solid var(--rule); }
 .tool h3 { font-size: 1.38rem; letter-spacing: -.04em; }
 .tool p { max-width: 33ch; color: var(--muted); line-height: 1.55; }
+.integrations { margin-top: clamp(2.4rem, 6vw, 4rem); }
+.integrations .tool-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 0; }
 .footer {
   display: flex;
   flex-wrap: wrap;
