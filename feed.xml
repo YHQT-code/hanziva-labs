@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T23:29:04Z</updated>
+  <updated>2026-12-01T23:35:58Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>HANZIVA Checks MCP 0.2.0 · CSV join audits</title>
+    <id>https://github.com/YHQT-code/hanziva-checks-mcp/releases/tag/v0.2.0</id>
+    <link rel="alternate" href="https://registry.modelcontextprotocol.io/?q=hanziva-checks-mcp"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-checks-mcp/releases/tag/v0.2.0"/>
+    <updated>2026-12-01T23:35:58Z</updated>
+    <summary>Audit CSV join row counts from an MCP client, with counts-only output and optional key groups. The release is available in the official MCP Registry.</summary>
+  </entry>
   <entry>
     <title>FileLedger Folders 0.1.0</title>
     <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/folders-v0.1.0</id>
