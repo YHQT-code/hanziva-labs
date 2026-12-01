@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T22:40:25Z</updated>
+  <updated>2026-12-01T22:45:43Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>DataKit CSV Compare 0.2.0 · offline edition</title>
+    <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.2.0</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.2.0"/>
+    <updated>2026-12-01T22:45:43Z</updated>
+    <summary>Open a single HTML file offline and export a count-only JSON report or explicitly include row-level changes.</summary>
+  </entry>
   <entry>
     <title>DataKit CSV Compare 0.1.0</title>
     <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.1.0</id>
