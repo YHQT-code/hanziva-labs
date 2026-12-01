@@ -15,6 +15,7 @@
     "csv-key-diff": "./datakit/compare/cli.mjs"
   },
   "files": [
+    "datakit/csv-node.mjs",
     "datakit/compare/cli.mjs",
     "datakit/compare/node.mjs",
     "datakit/compare/parse.mjs",

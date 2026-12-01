@@ -57,6 +57,42 @@ Files are processed in your browser. The downloadable JSON report contains count
 
 Build the single-file edition with `node datakit/join/package.mjs ./datakit-csv-join-audit.html`.
 
+### Run CSV Join Audit in a terminal
+
+Use Node.js 24 or later and npm. Pass one to three pairs of CSV headers in `--key-pairs`. The example blocks keys that repeat in both files and inner joins projected to exceed 5,000 rows.
+
+```sh
+npm exec --yes --ignore-scripts --package=https://github.com/YHQT-code/hanziva-labs/releases/download/csv-join-audit-v0.2.0/hanziva-csv-join-audit-0.2.0.tgz -- \
+  csv-join-audit --left orders.csv --right shipments.csv \
+  --key-pairs '[{"left":"region","right":"region"},{"left":"order_id","right":"order_ref"}]' \
+  --fail-on-many-to-many --max-inner-rows 5000
+```
+
+The optional `--max-inner-rows` accepts a non-negative integer and allows a projection equal to the limit. Use `--fail-on-unmatched-left` to flag any unmatched left input row, including rows with a blank key field. Without policy flags, every valid audit exits successfully.
+
+For an audit, exit status `0` means the enabled checks passed. Status `1` means a check failed and the counts-only JSON report is still available on standard output. Status `2` means invalid input or usage and produces no JSON. The command reads both files and leaves them untouched. [CLI release and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.2.0)
+
+### Check CSV joins in GitHub Actions
+
+Add these steps to a job and replace the CSV paths and key pairs with yours. Paths are relative to the checkout workspace. If the job generates the CSVs, run that step before the audit.
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    persist-credentials: false
+- uses: YHQT-code/hanziva-labs/datakit/join@csv-join-audit-v0.2.0
+  id: csv-join
+  with:
+    left: data/orders.csv
+    right: data/shipments.csv
+    key-pairs: '[{"left":"region","right":"region"},{"left":"order_id","right":"order_ref"}]'
+    fail-on-many-to-many: 'true'
+    max-inner-rows: '5000'
+    fail-on-unmatched-left: 'true'
+```
+
+The three policy inputs are optional. A valid audit publishes `inner-rows`, `left-rows`, `right-rows`, `full-rows`, `many-to-many-keys`, `left-unmatched-rows`, `right-unmatched-rows`, and `policy-passed`. If an enabled check fails, the step fails after publishing these outputs. The action reports counts and leaves the source CSVs untouched.
+
 ## Update the catalog
 
 Keep the visible cards and the structured project list in `index.html` in sync when an officially published demo or source link changes. The repository root contains the GitHub Pages site.

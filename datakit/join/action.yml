@@ -1,0 +1,45 @@
+name: DataKit CSV Join Audit
+description: Predict the size of a CSV join and optionally block joins that violate a policy.
+author: HANZIVA Labs
+inputs:
+  left:
+    description: Workspace-relative path to the left CSV file.
+    required: true
+  right:
+    description: Workspace-relative path to the right CSV file.
+    required: true
+  key-pairs:
+    description: JSON array of one to three objects with exact left and right column names.
+    required: true
+  fail-on-many-to-many:
+    description: Set to true to fail if a matching key occurs more than once in both files.
+    default: 'false'
+  max-inner-rows:
+    description: Fail if the projected inner-join count exceeds this nonnegative number. Leave blank for no limit.
+    default: ''
+  fail-on-unmatched-left:
+    description: Set to true to fail if any left row lacks a match, including rows with a blank key component.
+    default: 'false'
+outputs:
+  inner-rows:
+    description: Projected number of rows in an inner join.
+  left-rows:
+    description: Projected number of rows in a left join.
+  right-rows:
+    description: Projected number of rows in a right join.
+  full-rows:
+    description: Projected number of rows in a full outer join.
+  many-to-many-keys:
+    description: Number of matching key combinations repeated in both inputs.
+  left-unmatched-rows:
+    description: Number of left input rows with no match, including rows with a blank key component.
+  right-unmatched-rows:
+    description: Number of right input rows with no match, including rows with a blank key component.
+  policy-passed:
+    description: Whether all configured policies passed.
+runs:
+  using: node24
+  main: action.mjs
+branding:
+  icon: git-merge
+  color: blue

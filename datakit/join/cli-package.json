@@ -1,0 +1,18 @@
+{
+  "name": "hanziva-csv-join-audit",
+  "version": "0.2.0",
+  "description": "Estimate CSV join sizes and check for many-to-many keys before merging data.",
+  "license": "MIT",
+  "homepage": "https://yhqt-code.github.io/hanziva-labs/datakit/join/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YHQT-code/hanziva-labs.git",
+    "directory": "datakit/join"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "csv-join-audit": "./datakit/join/cli.mjs"
+  }
+}
