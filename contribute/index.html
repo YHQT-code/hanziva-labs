@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribute to HANZIVA Labs</title>
+  <meta name="description" content="Help test the Ridge Relay keyboard controls, StoryGraph’s static Twee checker, or BundleDiff’s folder comparison with a short reproducible check.">
+  <meta name="theme-color" content="#f4f5fa">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/contribute/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HANZIVA Labs">
+  <meta property="og:title" content="Contribute to HANZIVA Labs">
+  <meta property="og:description" content="Choose a short, reproducible check and help improve three open-source projects.">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/contribute/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="contribute.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <a class="wordmark" href="../"><span class="lab-mark" aria-hidden="true"></span>HANZIVA Labs</a>
+    <nav aria-label="Main navigation">
+      <a href="../#projects">Projects</a>
+      <a href="https://github.com/YHQT-code/hanziva-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="frame" id="main" tabindex="-1">
+    <div class="contribute-hero">
+      <div>
+        <h1>Help test a project.</h1>
+        <p>Pick one check, follow the steps, and open an issue if you find a difference from the expected result. Use synthetic inputs you can share in a public repository.</p>
+      </div>
+      <nav class="task-nav" aria-label="Starter checks">
+        <a href="#ridge-relay">Ridge Relay <span>Keyboard controls</span></a>
+        <a href="#storygraph">StoryGraph <span>Static Twee</span></a>
+        <a href="#bundlediff">BundleDiff <span>Folder selection</span></a>
+      </nav>
+    </div>
+
+    <article class="contribute-task" id="ridge-relay" aria-labelledby="ridge-title">
+      <header class="task-heading">
+        <h2 id="ridge-title">Ridge Relay</h2>
+        <p>Play the practice board with a keyboard.</p>
+        <div class="project-links">
+          <a href="https://yhqt-code.github.io/hanziva-ridge-relay/?day=practice">Open practice board <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/YHQT-code/hanziva-ridge-relay" aria-label="Ridge Relay source">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <div class="task-body">
+        <ol>
+          <li>Use <kbd>Tab</kbd> to enter the grid. Use the arrow keys to move focus between cells.</li>
+          <li>On a selectable tile, press <kbd>Space</kbd> to mark it and <kbd>Enter</kbd> to clear it. Focus should remain visible and the same tile should change state each time.</li>
+          <li>Press <kbd>Tab</kbd> until you reach <strong>Check route</strong>. Focus should be able to leave the grid.</li>
+        </ol>
+        <details><summary>Run the puzzle tests from a checkout</summary>
+          <pre tabindex="0"><code>node --test tests/*.test.mjs</code></pre>
+        </details>
+        <p class="report-details"><strong>Include in the report</strong> Your browser, OS, board URL and the exact key sequence. If you use a screen reader, include its name and what it announced.</p>
+        <a class="button button-dark" href="https://github.com/YHQT-code/hanziva-ridge-relay/issues/new?template=repro.yml">Report a keyboard issue <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="contribute-task" id="storygraph" aria-labelledby="story-title">
+      <header class="task-heading">
+        <h2 id="story-title">StoryGraph</h2>
+        <p>Check a static Twee story with a trapped branch.</p>
+        <div class="project-links">
+          <a href="https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html">Get the sample <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/YHQT-code/hanziva-storygraph" aria-label="StoryGraph source">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <div class="task-body">
+        <ol>
+          <li>Download <strong>The Waiting Room</strong> from the guide and open the <code>.twee</code> file in the browser checker.</li>
+          <li>Look for <code>no-ending</code> on <strong>Waiting room</strong>. Add the following link to that passage and check again. The repaired story should pass.</li>
+        </ol>
+        <pre tabindex="0"><code>[[Return to the platform-&gt;Platform]]</code></pre>
+        <details><summary>Run the Twee tests from a checkout</summary>
+          <pre tabindex="0"><code>node --test workbench/twee.test.mjs</code></pre>
+        </details>
+        <p class="report-details"><strong>Include in the report</strong> The expected and observed diagnostics and the smallest original static Twee example that reproduces the result. Two or three passages with plain text and links are enough to start.</p>
+        <a class="button button-dark" href="https://github.com/YHQT-code/hanziva-storygraph/issues/new?template=repro.yml">Report a Twee regression <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="contribute-task" id="bundlediff" aria-labelledby="bundle-title">
+      <header class="task-heading">
+        <h2 id="bundle-title">BundleDiff</h2>
+        <p>Check a same-size edit in two browsers.</p>
+        <div class="project-links">
+          <a href="https://yhqt-code.github.io/hanziva-bundlediff/">Open BundleDiff <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/YHQT-code/hanziva-bundlediff" aria-label="BundleDiff source">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <div class="task-body">
+        <ol>
+          <li>Create a scratch directory, open it in a terminal, and run these commands in a POSIX shell to make two synthetic folders.</li>
+          <li>Choose <code>before</code> and <code>after</code> in BundleDiff using <strong>Choose folder</strong> on each side. Select <strong>Compare deliveries</strong>. Expect one modified three-byte file and zero additions or removals.</li>
+          <li>Repeat in another browser. If folder selection is unavailable, note the browser and try the <strong>Load example</strong> button to check whether JSON comparison works.</li>
+        </ol>
+        <pre tabindex="0"><code>mkdir before after
+printf one &gt; before/report.txt
+printf two &gt; after/report.txt</code></pre>
+        <details><summary>Check the independent CLI example from a checkout</summary>
+          <pre tabindex="0"><code>node cli/compare.mjs --format markdown examples/before.json examples/after.json</code></pre>
+          <p>The example reports one added, one removed, one modified and one unchanged file, with exit status 1.</p>
+        </details>
+        <p class="report-details"><strong>Include in the report</strong> Browser and version, OS, whether you used folders or JSON, and the observed count or error. For the CLI, include your Node version, command and exit status.</p>
+        <a class="button button-dark" href="https://github.com/YHQT-code/hanziva-bundlediff/issues/new?template=repro.yml">Report a comparison issue <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer frame">
+    <p>HANZIVA Labs</p>
+    <nav class="footer-links" aria-label="Catalog resources">
+      <a href="../">Project catalog</a>
+      <a href="../feed.xml" type="application/atom+xml">Project updates (Atom)</a>
+    </nav>
+  </footer>
+</body>
+</html>
