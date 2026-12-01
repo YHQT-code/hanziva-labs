@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T22:20:40Z</updated>
+  <updated>2026-12-01T22:27:01Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>BundleDiff Web 0.4.0 · verify a download</title>
+    <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.4.0</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-bundlediff/verify/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.4.0"/>
+    <updated>2026-12-01T22:27:01Z</updated>
+    <summary>Match a locally selected download against the publisher’s SHA-256 hash or SHA256SUMS entry.</summary>
+  </entry>
   <entry>
     <title>BundleDiff Go 0.1.0</title>
     <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/go/v0.1.0</id>
