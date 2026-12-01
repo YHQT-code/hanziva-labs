@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Check CSV join keys, find duplicate or unmatched keys, and calculate inner, left, right, and full join row counts before merging. Files stay in your browser.">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/datakit/join/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSV Join Audit · DataKit">
+  <meta property="og:description" content="Find duplicate and unmatched join keys and calculate how many rows your CSV join would produce.">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/datakit/join/">
+  <title>CSV Join Audit · DataKit</title>
+  <link rel="stylesheet" href="join.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the audit</a>
+  <header class="frame masthead">
+    <a class="brand" href="https://yhqt-code.github.io/hanziva-labs/datakit/">DataKit</a>
+    <nav aria-label="Project links">
+      <a href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/">Compare CSV files</a>
+      <a href="https://yhqt-code.github.io/hanziva-labs/">HANZIVA Labs</a>
+    </nav>
+  </header>
+
+  <main class="frame" id="main" tabindex="-1">
+    <header class="intro">
+      <h1>CSV Join Audit</h1>
+      <p>Calculate how many rows a join would produce. Find repeated or unmatched keys before you merge. Your CSV files stay in this browser.</p>
+      <a class="offline-link" data-hosted-only href="https://github.com/YHQT-code/hanziva-labs/releases/download/csv-join-audit-v0.1.0/datakit-csv-join-audit.html">Download offline HTML</a>
+    </header>
+
+    <noscript><p class="notice">Enable JavaScript to audit your CSV files.</p></noscript>
+    <form class="workspace" id="join-form" aria-labelledby="inputs-title">
+      <div class="section-header">
+        <h2 id="inputs-title">Select two CSV files</h2>
+        <button class="secondary" type="button" id="load-sample">Load sample</button>
+      </div>
+      <p class="muted" id="file-limits">Comma-delimited UTF-8 CSV with headers. Up to 2 MiB, 20,000 data rows, and 100 columns per file.</p>
+      <div class="file-pair">
+        <label class="file-slot">
+          <span class="file-label" id="left-label">Left CSV</span>
+          <span class="file-name" id="left-name">Choose a file</span>
+          <span class="file-action" aria-hidden="true">Browse</span>
+          <input type="file" id="left-file" accept=".csv,text/csv" aria-labelledby="left-label" aria-describedby="left-name file-limits">
+        </label>
+        <label class="file-slot">
+          <span class="file-label" id="right-label">Right CSV</span>
+          <span class="file-name" id="right-name">Choose a file</span>
+          <span class="file-action" aria-hidden="true">Browse</span>
+          <input type="file" id="right-file" accept=".csv,text/csv" aria-labelledby="right-label" aria-describedby="right-name file-limits">
+        </label>
+      </div>
+
+      <fieldset class="key-fields" aria-describedby="key-help">
+        <legend>Match columns</legend>
+        <p class="muted" id="key-help">Choose up to three pairs. Column names can differ. A row matches when all selected values match exactly.</p>
+        <div class="key-pairs" id="pair-list"></div>
+        <template id="key-pair-template">
+          <div class="key-pair">
+            <label class="key-field">
+              <span>Left column</span>
+              <select data-left-key></select>
+            </label>
+            <label class="key-field">
+              <span>Right column</span>
+              <select data-right-key></select>
+            </label>
+            <button class="plain remove-pair" type="button" data-remove-pair>Remove pair</button>
+          </div>
+        </template>
+        <button class="secondary" type="button" id="add-pair" disabled>Add column pair</button>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="primary" type="submit" id="audit-button" disabled>Audit join</button>
+        <button class="plain" type="reset">Clear</button>
+      </div>
+      <p class="status" id="join-status" role="status" aria-atomic="true">Choose both files or load the sample.</p>
+    </form>
+
+    <section class="results" id="join-results" aria-labelledby="results-title" hidden>
+      <div class="projection-panel">
+        <h2 id="results-title">Projected join rows</h2>
+        <dl class="projection-grid">
+          <div><dt>Inner</dt><dd id="projected-inner">—</dd></div>
+          <div><dt>Left</dt><dd id="projected-left">—</dd></div>
+          <div><dt>Right</dt><dd id="projected-right">—</dd></div>
+          <div><dt>Full outer</dt><dd id="projected-full">—</dd></div>
+        </dl>
+      </div>
+      <div class="result-body">
+        <h3>Key and row counts</h3>
+        <dl class="summary-grid">
+          <div><dt>Left input rows</dt><dd id="rows-left">—</dd></div>
+          <div><dt>Right input rows</dt><dd id="rows-right">—</dd></div>
+          <div><dt>Left blank-key rows</dt><dd id="rows-left-blank">—</dd></div>
+          <div><dt>Right blank-key rows</dt><dd id="rows-right-blank">—</dd></div>
+          <div><dt>Left unmatched rows</dt><dd id="rows-left-unmatched">—</dd></div>
+          <div><dt>Right unmatched rows</dt><dd id="rows-right-unmatched">—</dd></div>
+          <div><dt>Matching keys</dt><dd id="keys-matched">—</dd></div>
+          <div><dt>Many-to-many keys</dt><dd id="keys-many-to-many">—</dd></div>
+          <div><dt>Repeated left keys</dt><dd id="keys-duplicate-left">—</dd></div>
+          <div><dt>Repeated right keys</dt><dd id="keys-duplicate-right">—</dd></div>
+          <div><dt>Left-only keys</dt><dd id="keys-left-only">—</dd></div>
+          <div><dt>Right-only keys</dt><dd id="keys-right-only">—</dd></div>
+        </dl>
+        <p class="muted counts-note">Unmatched counts include rows with blank key values.</p>
+
+        <div class="section-header group-header">
+          <h3>Inspect key groups</h3>
+          <label class="group-select" for="group-filter">
+            <span>Show keys</span>
+            <select id="group-filter">
+              <option value="many-to-many">Many-to-many</option>
+              <option value="duplicates">Repeated on either side</option>
+              <option value="left-only">Left only</option>
+              <option value="right-only">Right only</option>
+              <option value="all">All nonblank keys</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted" id="group-summary" role="status" aria-atomic="true"></p>
+        <div class="table-scroll" role="region" aria-labelledby="key-table-caption" tabindex="0">
+          <table class="groups-table">
+            <caption class="visually-hidden" id="key-table-caption">Join key groups with input row and generated match counts</caption>
+            <thead>
+              <tr><th scope="col">Key</th><th scope="col">Left rows</th><th scope="col">Right rows</th><th scope="col">Matched rows</th></tr>
+            </thead>
+            <tbody id="group-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="report">
+          <p class="muted" id="report-help">The JSON report contains totals only.</p>
+          <button class="secondary" type="button" id="download-report" aria-describedby="report-help" disabled>Download JSON report</button>
+        </div>
+        <p class="status report-status" id="report-status" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the counts work</h2>
+      <p>Two left rows and three right rows with the same key produce six matching rows. An inner join keeps those matches. Left and right joins also keep unmatched rows from their respective sides. A full outer join keeps unmatched rows from both.</p>
+      <p>Keys use exact text, so <code>001</code> and <code>1</code> are different. Rows with a blank or whitespace-only key value never match. Outer joins count them as unmatched rows.</p>
+    </section>
+  </main>
+</body>
+</html>

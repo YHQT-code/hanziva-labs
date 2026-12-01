@@ -49,6 +49,14 @@ Add these steps to a job and set the paths and key column to your repository’s
 
 The action compares only workspace-local files. It publishes the counts `added`, `removed`, `modified`, `unchanged`, and a `changed` flag. Set `fail-on-change` to `true` to fail the step when records differ. Invalid CSV, mismatching columns and invalid keys fail independently of this setting. [Release and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.3.0)
 
+## DataKit CSV Join Audit
+
+Estimate row counts for inner, left, right, and full joins before you merge two CSV files. Choose up to three pairs of key columns. The headers can differ between files. The audit matches keys as exact text, shows duplicates and unmatched keys, and counts rows with blank key fields.
+
+Files are processed in your browser. The downloadable JSON report contains counts only. [Open CSV Join Audit](https://yhqt-code.github.io/hanziva-labs/datakit/join/) · [Offline HTML and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.1.0)
+
+Build the single-file edition with `node datakit/join/package.mjs ./datakit-csv-join-audit.html`.
+
 ## Update the catalog
 
 Keep the visible cards and the structured project list in `index.html` in sync when an officially published demo or source link changes. The repository root contains the GitHub Pages site.
