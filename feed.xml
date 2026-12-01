@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T21:00:39Z</updated>
+  <updated>2026-12-01T21:02:58Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>BundleDiff Action 0.1.1</title>
+    <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/action-v0.1.1</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/action-v0.1.1"/>
+    <link rel="related" title="CI and CLI guide" href="https://github.com/YHQT-code/hanziva-bundlediff#check-manifests-in-github-actions"/>
+    <updated>2026-12-01T21:02:58Z</updated>
+    <summary>The bundled CLI now supports entry paths that traverse a symbolic link. The Action interface stays compatible.</summary>
+  </entry>
   <entry>
     <title>Ridge Relay 0.1.2 · embeddable puzzle</title>
     <id>https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.1.2</id>
