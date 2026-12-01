@@ -5,11 +5,43 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T21:44:15Z</updated>
+  <updated>2026-12-01T21:52:23Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>BundleDiff 0.3.1 · offline HTML reports</title>
+    <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.3.1</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-bundlediff/?example=1"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.3.1"/>
+    <updated>2026-12-01T21:52:23Z</updated>
+    <summary>Export a printable HTML comparison that opens offline. Path evidence is optional.</summary>
+  </entry>
+  <entry>
+    <title>DataKit · repair an order in your browser</title>
+    <id>https://github.com/YHQT-code/hanziva-labs/commit/ff4740054b5b16c25a1ed477a5ce95c841be1283</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-labs/datakit/#try-it"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-labs/commit/ff4740054b5b16c25a1ed477a5ce95c841be1283"/>
+    <updated>2026-12-01T21:50:38Z</updated>
+    <summary>Use the exact order ID and verify two null fields before repairing a row from the release fixture.</summary>
+  </entry>
+  <entry>
+    <title>StoryGraph Web 0.3.0 · drag in a story</title>
+    <id>https://github.com/YHQT-code/hanziva-storygraph/releases/tag/web-v0.3.0</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-storygraph/workbench/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-storygraph/releases/tag/web-v0.3.0"/>
+    <updated>2026-12-01T21:50:21Z</updated>
+    <summary>Drop a JSON or static Twee file for a local check, or download the ferry story as a standalone text edition.</summary>
+  </entry>
+  <entry>
+    <title>Ridge Relay 0.4.0 · challenge links</title>
+    <id>https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.4.0</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-ridge-relay/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.4.0"/>
+    <updated>2026-12-01T21:50:20Z</updated>
+    <summary>Copy a link before solving to share the same dated board in the selected language.</summary>
+  </entry>
   <entry>
     <title>HANZIVA Checks MCP 0.1.0</title>
     <id>https://github.com/YHQT-code/hanziva-checks-mcp/releases/tag/v0.1.0</id>
