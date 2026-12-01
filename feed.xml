@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T23:46:10Z</updated>
+  <updated>2026-12-01T23:51:51Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>DataKit CSV Join Audit 0.2.0 · CLI and CI</title>
+    <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.2.0</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-labs#check-csv-joins-in-github-actions"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.2.0"/>
+    <updated>2026-12-01T23:51:51Z</updated>
+    <summary>Run CSV join audits in a terminal or stop a GitHub Actions job when a join would multiply matching keys, exceed a row limit, or leave left-side rows unmatched.</summary>
+  </entry>
   <entry>
     <title>HANZIVA Checks · editor plugin catalog</title>
     <id>https://github.com/YHQT-code/hanziva-checks-mcp/commit/37dbcdbb802a6de3af929cf22ca9afa6b97d93d1</id>
