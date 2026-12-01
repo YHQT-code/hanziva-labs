@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Find added, removed, and changed rows in two CSV files using a shared key column. The comparison runs locally and keeps leading zeros.">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compare CSV files by key · DataKit">
+  <meta property="og:description" content="Compare two CSV files by a shared ID column, even if the rows are in different orders. Files stay in your browser.">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/datakit/compare/">
+  <title>Compare CSV files by key · DataKit</title>
+  <link rel="stylesheet" href="compare.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to comparison</a>
+  <header class="frame masthead">
+    <a class="brand" href="../">DataKit</a>
+    <nav aria-label="Project links">
+      <a href="../">CSV repair guide</a>
+      <a href="../../">HANZIVA Labs</a>
+    </nav>
+  </header>
+
+  <main class="frame" id="main">
+    <header class="intro">
+      <h1>Compare CSV files by key</h1>
+      <p>Find which rows changed, even when the two files are sorted differently. Your files stay in your browser.</p>
+    </header>
+
+    <noscript><p class="notice">Enable JavaScript to compare your files in this browser.</p></noscript>
+    <form class="workspace" id="compare-form" aria-labelledby="inputs-title">
+      <div class="workspace-header">
+        <h2 id="inputs-title">Select two CSV files</h2>
+        <button class="secondary" type="button" id="load-sample">Load sample</button>
+      </div>
+      <p class="limits" id="file-limits">UTF-8 comma-delimited CSV, up to 2 MiB and 20,000 data rows per file.</p>
+
+      <div class="file-pair">
+        <label class="file-slot">
+          <span class="file-label" id="before-label">Before CSV</span>
+          <span class="file-name" id="before-name">Choose the earlier file</span>
+          <span class="file-action" aria-hidden="true">Browse</span>
+          <input type="file" id="before-file" accept=".csv,text/csv" aria-labelledby="before-label" aria-describedby="before-name file-limits">
+        </label>
+        <label class="file-slot">
+          <span class="file-label" id="after-label">After CSV</span>
+          <span class="file-name" id="after-name">Choose the later file</span>
+          <span class="file-action" aria-hidden="true">Browse</span>
+          <input type="file" id="after-file" accept=".csv,text/csv" aria-labelledby="after-label" aria-describedby="after-name file-limits">
+        </label>
+      </div>
+
+      <div class="comparison-controls">
+        <div class="key-field">
+          <label for="key-column">Key column</label>
+          <select id="key-column" aria-describedby="key-help" disabled>
+            <option value="">Select two CSV files first</option>
+          </select>
+        </div>
+        <div class="comparison-actions">
+          <button class="primary" type="submit" id="compare-button" disabled>Compare files</button>
+          <button class="plain" type="reset">Clear</button>
+        </div>
+      </div>
+      <p class="key-help" id="key-help">Both files need the same column names. Each key value must be unique and nonblank in its file.</p>
+      <p class="status" id="compare-status" role="status" aria-atomic="true">Choose your own files or load the sample.</p>
+    </form>
+
+    <section class="results" id="compare-results" aria-labelledby="results-title" hidden>
+      <div class="results-header">
+        <h2 id="results-title">Comparison results</h2>
+        <div class="result-filter">
+          <label for="status-filter">Show rows</label>
+          <select id="status-filter">
+            <option value="all">All rows</option>
+            <option value="added">Added</option>
+            <option value="removed">Removed</option>
+            <option value="modified">Modified</option>
+            <option value="unchanged">Unchanged</option>
+          </select>
+        </div>
+      </div>
+      <dl class="result-counts" aria-label="Row counts">
+        <div class="count count-added"><dt>Added</dt><dd id="count-added">0</dd></div>
+        <div class="count count-removed"><dt>Removed</dt><dd id="count-removed">0</dd></div>
+        <div class="count count-modified"><dt>Modified</dt><dd id="count-modified">0</dd></div>
+        <div class="count count-unchanged"><dt>Unchanged</dt><dd id="count-unchanged">0</dd></div>
+      </dl>
+      <table class="result-table">
+        <caption class="visually-hidden">Row differences by key</caption>
+        <thead>
+          <tr>
+            <th scope="col">Key</th>
+            <th scope="col">Status</th>
+            <th scope="col">Changed cells</th>
+          </tr>
+        </thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+      <div class="pagination" role="group" aria-label="Result pages">
+        <button class="secondary" type="button" id="page-prev" disabled>Previous</button>
+        <button class="secondary" type="button" id="page-next" disabled>Next</button>
+        <p id="page-summary" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <section class="matching" aria-labelledby="matching-title">
+      <h2 id="matching-title">How rows match</h2>
+      <p>The tool compares cell text exactly, so <code>00125</code> and <code>125</code> are different keys. Rows only in the later file are added. Rows only in the earlier file are removed. A matching key is marked modified when another cell changes.</p>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <a href="../">DataKit CSV repair guide</a>
+    <a href="https://github.com/YHQT-code/hanziva-labs">Source on GitHub</a>
+  </footer>
+</body>
+</html>
