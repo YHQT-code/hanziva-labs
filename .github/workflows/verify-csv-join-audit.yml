@@ -1,0 +1,95 @@
+name: Verify CSV Join Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-26, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Write synthetic CSV fixtures
+        run: |
+          mkdir -p .csv-join-audit-fixture
+          cat > .csv-join-audit-fixture/left.csv <<'CSV'
+          key,value
+          shared,left-1
+          shared,left-2
+          paired,left-3
+          left-only,left-4
+          ,left-5
+          CSV
+          cat > .csv-join-audit-fixture/right.csv <<'CSV'
+          ref,value
+          shared,right-1
+          shared,right-2
+          shared,right-3
+          paired,right-4
+          right-only,right-5
+          ,right-6
+          CSV
+
+      - name: Run the audit at the exact inner-row limit
+        id: accepted
+        uses: YHQT-code/hanziva-labs/datakit/join@csv-join-audit-v0.2.0
+        with:
+          left: .csv-join-audit-fixture/left.csv
+          right: .csv-join-audit-fixture/right.csv
+          key-pairs: '[{"left":"key","right":"ref"}]'
+          max-inner-rows: '7'
+
+      - name: Require all three policies
+        id: rejected
+        continue-on-error: true
+        uses: YHQT-code/hanziva-labs/datakit/join@csv-join-audit-v0.2.0
+        with:
+          left: .csv-join-audit-fixture/left.csv
+          right: .csv-join-audit-fixture/right.csv
+          key-pairs: '[{"left":"key","right":"ref"}]'
+          fail-on-many-to-many: 'true'
+          max-inner-rows: '6'
+          fail-on-unmatched-left: 'true'
+
+      - name: Assert audit outcomes and all outputs
+        env:
+          ACCEPTED_OUTCOME: ${{ steps.accepted.outcome }}
+          REJECTED_OUTCOME: ${{ steps.rejected.outcome }}
+          ACCEPTED_OUTPUTS: >-
+            ${{ format('{0},{1},{2},{3},{4},{5},{6},{7}',
+              steps.accepted.outputs['inner-rows'],
+              steps.accepted.outputs['left-rows'],
+              steps.accepted.outputs['right-rows'],
+              steps.accepted.outputs['full-rows'],
+              steps.accepted.outputs['many-to-many-keys'],
+              steps.accepted.outputs['left-unmatched-rows'],
+              steps.accepted.outputs['right-unmatched-rows'],
+              steps.accepted.outputs['policy-passed']) }}
+          REJECTED_OUTPUTS: >-
+            ${{ format('{0},{1},{2},{3},{4},{5},{6},{7}',
+              steps.rejected.outputs['inner-rows'],
+              steps.rejected.outputs['left-rows'],
+              steps.rejected.outputs['right-rows'],
+              steps.rejected.outputs['full-rows'],
+              steps.rejected.outputs['many-to-many-keys'],
+              steps.rejected.outputs['left-unmatched-rows'],
+              steps.rejected.outputs['right-unmatched-rows'],
+              steps.rejected.outputs['policy-passed']) }}
+        run: |
+          if [[ "$ACCEPTED_OUTCOME" != success || "$ACCEPTED_OUTPUTS" != '7,9,9,11,1,2,2,true' ]]; then
+            printf '%s\n' 'The audit at the exact limit returned an unexpected outcome or outputs.' >&2
+            exit 1
+          fi
+
+          if [[ "$REJECTED_OUTCOME" != failure || "$REJECTED_OUTPUTS" != '7,9,9,11,1,2,2,false' ]]; then
+            printf '%s\n' 'The failed policy audit did not preserve all expected outputs.' >&2
+            exit 1
+          fi
