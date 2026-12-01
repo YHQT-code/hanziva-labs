@@ -5,11 +5,27 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T21:52:23Z</updated>
+  <updated>2026-12-01T22:11:37Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>Ridge Relay 0.5.0 · weekly challenges</title>
+    <id>https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.5.0</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.5.0"/>
+    <updated>2026-12-01T22:11:37Z</updated>
+    <summary>Play or share seven dated boards in one UTC week. Each open day leads to its original puzzle.</summary>
+  </entry>
+  <entry>
+    <title>StoryGraph · One Light Before Dawn</title>
+    <id>https://github.com/YHQT-code/hanziva-storygraph/commit/7b656dc44b303dba7bc9ff3d6935781c4e4495ff</id>
+    <link rel="alternate" href="https://yhqt-code.github.io/hanziva-storygraph/demo/"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-storygraph/commit/7b656dc44b303dba7bc9ff3d6935781c4e4495ff"/>
+    <updated>2026-12-01T22:11:27Z</updated>
+    <summary>Open the branching ferry story, play by keyboard, or take a single HTML file offline.</summary>
+  </entry>
   <entry>
     <title>BundleDiff 0.3.1 · offline HTML reports</title>
     <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.3.1</id>
