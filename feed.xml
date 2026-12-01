@@ -5,11 +5,35 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T20:40:42Z</updated>
+  <updated>2026-12-01T20:51:25Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>StoryGraph Web 0.2.0</title>
+    <id>https://github.com/YHQT-code/hanziva-storygraph/releases/tag/web-v0.2.0</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-storygraph/releases/tag/web-v0.2.0"/>
+    <link rel="related" title="Browser example" href="https://yhqt-code.github.io/hanziva-storygraph/guides/twee.html"/>
+    <updated>2026-12-01T20:51:25Z</updated>
+    <summary>Check static Twine Twee stories for broken links or trapped branches. The waiting-room example shows a fix.</summary>
+  </entry>
+  <entry>
+    <title>Ridge Relay 0.1.1</title>
+    <id>https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.1.1</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.1.1"/>
+    <link rel="related" title="Browser example" href="https://yhqt-code.github.io/hanziva-ridge-relay/"/>
+    <updated>2026-12-01T20:50:16Z</updated>
+    <summary>The daily puzzle now has a 14-day archive, local streaks, and downloadable spoiler-free result cards.</summary>
+  </entry>
+  <entry>
+    <title>BundleDiff 0.2.0</title>
+    <id>https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.2.0</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-bundlediff/releases/tag/v0.2.0"/>
+    <link rel="related" title="Browser example" href="https://yhqt-code.github.io/hanziva-bundlediff/"/>
+    <updated>2026-12-01T20:50:13Z</updated>
+    <summary>Compare two local folders by their actual SHA-256 digests and download FileLedger manifests.</summary>
+  </entry>
   <entry>
     <title>Ridge Relay 0.1.0 preview</title>
     <id>https://github.com/YHQT-code/hanziva-ridge-relay/releases/tag/v0.1.0</id>
