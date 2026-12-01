@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow one order through CSV import and a keyed repair. An interactive English walkthrough of the public DataKit 0.5.0 seven-order fixture.">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/datakit/">
+  <meta property="og:title" content="Repair a CSV order with DataKit">
+  <meta property="og:description" content="Trace order 00125 from its source CSV through typed import and a repair that checks the original parsed values.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/datakit/">
+  <title>Repair a CSV order with DataKit · HANZIVA Labs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="walkthrough.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to walkthrough</a>
+  <header class="frame header">
+    <a class="brand" href="../">HANZIVA Labs</a>
+    <nav aria-label="Project links">
+      <a href="#reproduce">Reproduce the result</a>
+      <a href="https://yhqt-code.github.io/hanziva-datakit/" lang="zh-CN">中文项目页</a>
+    </nav>
+  </header>
+  <main class="frame" id="main">
+    <header class="intro">
+      <p class="eyebrow">DataKit 0.5.0 public preview</p>
+      <h1>Repair an order without losing the evidence.</h1>
+      <p>Order <strong>00125</strong> has an invalid amount and date. Follow it from the source CSV through a typed import and a repair by order ID.</p>
+    </header>
+
+    <section class="exercise" aria-label="Order 00125 walkthrough">
+      <div class="steps" data-interactive hidden>
+        <button type="button" data-stage="0" aria-pressed="true">Source CSV</button>
+        <button type="button" data-stage="1" aria-pressed="false">After import</button>
+        <button type="button" data-stage="2" aria-pressed="false">After repair</button>
+      </div>
+      <div class="record">
+        <div class="record-heading">
+          <div><p>Order ID</p><strong class="order-id">00125</strong></div>
+          <p class="state" id="state">CSV line 4</p>
+        </div>
+        <table aria-describedby="result-note">
+          <thead><tr><th scope="col">Field</th><th scope="col" id="value-heading">Source value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>amount</code></th><td><code id="amount">not-a-number</code></td></tr>
+            <tr><th scope="row"><code>event_date</code></th><td><code id="event-date">not-a-date</code></td></tr>
+          </tbody>
+        </table>
+        <div class="evidence" aria-live="polite" aria-atomic="true">
+          <p id="result-title">The original values are text.</p>
+          <p id="result-note">The leading zeroes in the order ID identify this record. The amount and date are the fields to inspect.</p>
+        </div>
+        <div class="choices" data-interactive hidden>
+          <p id="prompt">What will DataKit store in the amount and date fields when this template allows failed conversions?</p>
+          <div class="choice-list" aria-labelledby="prompt" role="group">
+            <button type="button" data-answer="text">Original text</button>
+            <button type="button" data-answer="null">Null values</button>
+            <button type="button" data-answer="drop">Drop the order</button>
+          </div>
+          <p class="answer" id="answer" role="status" hidden></p>
+        </div>
+        <button class="next" id="advance" type="button" data-interactive hidden>Inspect the parsed values</button>
+        <noscript><p class="no-script">After typed import, both values are null. The template checks those nulls, then sets the amount to <code>0.25</code> and the date to <code>2026-11-03</code>.</p></noscript>
+      </div>
+      <p class="caption">The walkthrough displays results from the published synthetic example. To run the import and repair, use DataKit on your own machine.</p>
+    </section>
+
+    <section class="reproduce" id="reproduce" aria-labelledby="reproduce-title">
+      <div>
+        <h2 id="reproduce-title">Run the same repair</h2>
+        <p>Use Python 3.11 or 3.12. Download the 0.5.0 wheel, check its SHA-256 against the release checksum, and put the wheel and both sample files in one folder. The pipeline previews seven rows and a score of <strong>98.37</strong> against a minimum of <strong>90</strong>.</p>
+        <div class="downloads">
+          <a href="import_edge_cases.csv" download>Download CSV</a>
+          <a href="import_edge_cases.pipeline.json" download>Download pipeline JSON</a>
+        </div>
+        <p class="detail"><a href="https://github.com/YHQT-code/hanziva-datakit/releases/tag/v0.5.0">DataKit release and wheel checksum</a></p>
+      </div>
+      <div class="commands">
+        <pre><code>python -m pip install ./hanziva_datakit-0.5.0-py3-none-any.whl
+datakit run import_edge_cases.pipeline.json --preview
+datakit run import_edge_cases.pipeline.json --output ./import-edge-cases.cleaned.parquet</code></pre>
+        <p class="detail">Choose a new output file. The CSV and template are unchanged copies from the <a href="https://github.com/YHQT-code/hanziva-datakit/tree/v0.5.0/examples">tagged source</a>. <a href="https://github.com/YHQT-code/hanziva-datakit/blob/v0.5.0/docs/edge-case-walkthrough.md">Full CLI and workbench walkthrough</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <a href="../">Project catalog</a>
+    <a href="LICENSE.fixture.txt">Sample license</a>
+  </footer>
+</body>
+</html>
