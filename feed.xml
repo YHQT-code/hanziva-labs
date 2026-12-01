@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T23:41:20Z</updated>
+  <updated>2026-12-01T23:46:10Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>HANZIVA Checks · editor plugin catalog</title>
+    <id>https://github.com/YHQT-code/hanziva-checks-mcp/commit/37dbcdbb802a6de3af929cf22ca9afa6b97d93d1</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/hanziva-checks-mcp#install-as-an-editor-plugin"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-checks-mcp/commit/37dbcdbb802a6de3af929cf22ca9afa6b97d93d1"/>
+    <updated>2026-12-01T23:46:10Z</updated>
+    <summary>Add the public HANZIVA Labs catalog in Claude Code, GitHub Copilot CLI, or a Codex CLI version with plugin support to install the local checks.</summary>
+  </entry>
   <entry>
     <title>StoryGraph Web 0.4.0 · offline review reports</title>
     <id>https://github.com/YHQT-code/hanziva-storygraph/releases/tag/web-v0.4.0</id>
