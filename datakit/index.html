@@ -18,6 +18,7 @@
   <header class="frame header">
     <a class="brand" href="../">HANZIVA Labs</a>
     <nav aria-label="Project links">
+      <a href="#try-it">Try the repair</a>
       <a href="#reproduce">Reproduce the result</a>
       <a href="https://yhqt-code.github.io/hanziva-datakit/" lang="zh-CN">中文项目页</a>
     </nav>
@@ -29,11 +30,11 @@
       <p>Order <strong>00125</strong> has an invalid amount and date. Follow it from the source CSV through a typed import and a repair by order ID.</p>
     </header>
 
-    <section class="exercise" aria-label="Order 00125 walkthrough">
+    <section class="exercise" id="try-it" aria-label="Repair order 00125">
       <div class="steps" data-interactive hidden>
         <button type="button" data-stage="0" aria-pressed="true">Source CSV</button>
         <button type="button" data-stage="1" aria-pressed="false">After import</button>
-        <button type="button" data-stage="2" aria-pressed="false">After repair</button>
+        <button type="button" data-stage="2" aria-pressed="false" disabled>After repair</button>
       </div>
       <div class="record">
         <div class="record-heading">
@@ -58,12 +59,30 @@
             <button type="button" data-answer="null">Null values</button>
             <button type="button" data-answer="drop">Drop the order</button>
           </div>
-          <p class="answer" id="answer" role="status" hidden></p>
+          <p class="answer" id="answer" role="status"></p>
         </div>
+        <form class="repair" id="repair" hidden novalidate>
+          <h2>Repair the imported order</h2>
+          <p id="repair-instructions">Set the amount to <code>0.25</code> and the date to <code>2026-11-03</code>. Use the order ID as it appears and check the existing values before applying the repair.</p>
+          <div class="repair-inputs">
+            <label for="repair-order">Order ID
+              <input id="repair-order" type="text" inputmode="numeric" autocomplete="off" aria-describedby="repair-instructions" required>
+            </label>
+            <label for="repair-amount">Amount
+              <input id="repair-amount" type="text" inputmode="decimal" autocomplete="off" required>
+            </label>
+            <label for="repair-date">Event date
+              <input id="repair-date" type="text" placeholder="YYYY-MM-DD" autocomplete="off" required>
+            </label>
+          </div>
+          <label class="guard"><input id="repair-guard" type="checkbox" required> Require both parsed values to be null</label>
+          <p class="answer" id="repair-feedback" role="status"></p>
+          <button class="next" type="submit">Apply repair</button>
+        </form>
         <button class="next" id="advance" type="button" data-interactive hidden>Inspect the parsed values</button>
-        <noscript><p class="no-script">After typed import, both values are null. The template checks those nulls, then sets the amount to <code>0.25</code> and the date to <code>2026-11-03</code>.</p></noscript>
+        <noscript><p class="no-script">After typed import, both values are null. The template checks those nulls, then sets the amount to <code>0.25</code> and the date to <code>2026-11-03</code>. The other six orders stay unchanged.</p></noscript>
       </div>
-      <p class="caption">The walkthrough displays results from the published synthetic example. To run the import and repair, use DataKit on your own machine.</p>
+      <p class="caption">This walkthrough uses the published synthetic fixture. To process your own data, run DataKit locally.</p>
     </section>
 
     <section class="reproduce" id="reproduce" aria-labelledby="reproduce-title">
