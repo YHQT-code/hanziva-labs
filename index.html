@@ -4,17 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HANZIVA Labs | Open-source projects</title>
-  <meta name="description" content="Play a branching story, inspect a file handoff, and try local-first tools from HANZIVA Labs.">
+  <meta name="description" content="Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.">
   <meta name="theme-color" content="#f4f5fa">
   <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/">
+  <link rel="alternate" type="application/atom+xml" title="HANZIVA Labs project updates" href="feed.xml">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HANZIVA Labs">
   <meta property="og:title" content="HANZIVA Labs | Open-source projects">
-  <meta property="og:description" content="Play a branching story, compare file manifests, and explore local-first data tools.">
+  <meta property="og:description" content="Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.">
   <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/">
   <meta property="og:image" content="https://yhqt-code.github.io/hanziva-labs/assets/storygraph.jpg">
+  <meta property="og:image:width" content="1086">
+  <meta property="og:image:height" content="570">
   <meta property="og:image:alt" content="A lit ferry approaches through the fog in the StoryGraph demo.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "HANZIVA Labs | Open-source projects",
+    "url": "https://yhqt-code.github.io/hanziva-labs/",
+    "description": "Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "HANZIVA Labs open-source projects",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "name": "StoryGraph",
+            "url": "https://yhqt-code.github.io/hanziva-storygraph/demo/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-storygraph",
+            "description": "Play a branching story, choose a route for the ferry, and share the ending you reach.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "BundleDiff",
+            "url": "https://yhqt-code.github.io/hanziva-bundlediff/?example=1",
+            "sameAs": "https://github.com/YHQT-code/hanziva-bundlediff",
+            "description": "Compare two file manifests and check a run receipt in your browser.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "GameApplication",
+            "name": "Ridge Relay",
+            "url": "https://yhqt-code.github.io/hanziva-ridge-relay/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-ridge-relay",
+            "description": "Find the one route across a six-column mountain ridge in a daily puzzle.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "DataKit",
+            "url": "https://yhqt-code.github.io/hanziva-datakit/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-datakit",
+            "description": "Clean, validate, and reconcile tabular data with a local-first workbench.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "FileLedger",
+            "url": "https://github.com/YHQT-code/hanziva-fileledger",
+            "description": "Create a SHA-256 manifest and verify that a delivered folder matches it.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "RunReceipt",
+            "url": "https://github.com/YHQT-code/hanziva-runreceipt",
+            "description": "Record a command's inputs, outputs, and exit status so you can check them later.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to projects</a>
@@ -105,7 +196,10 @@
 
   <footer class="footer frame">
     <p>HANZIVA Labs</p>
-    <a href="https://github.com/YHQT-code/hanziva-labs">Catalog source on GitHub <span aria-hidden="true">↗</span></a>
+    <nav class="footer-links" aria-label="Catalog resources">
+      <a href="feed.xml" type="application/atom+xml">Project updates (Atom)</a>
+      <a href="https://github.com/YHQT-code/hanziva-labs">Catalog source on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </footer>
 </body>
 </html>

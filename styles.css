@@ -179,6 +179,7 @@ h1, h2, h3, p { margin: 0; }
   font-size: .93rem;
 }
 .footer p { font-weight: 650; }
+.footer-links { display: flex; flex-wrap: wrap; column-gap: 1.15rem; }
 
 @media (max-width: 51rem) {
   .hero { grid-template-columns: 1fr; gap: 2rem; }
