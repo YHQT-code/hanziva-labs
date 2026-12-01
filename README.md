@@ -28,6 +28,8 @@ npm exec --yes --ignore-scripts --package=https://github.com/YHQT-code/hanziva-l
 
 The default JSON report contains four counts. Pass `--include-rows` to include record keys and changed cell text. Exit status is `0` when the files match by key, `1` when records changed, and `2` for invalid input or usage. The same UTF-8, column, and file limits apply to the browser and command.
 
+Use `gh csv-compare` to compare the same CSV path at two local Git revisions by a shared key. [GitHub CLI extension](https://github.com/YHQT-code/gh-csv-compare)
+
 ### Check CSV changes in GitHub Actions
 
 Add these steps to a job and set the paths and key column to your repository’s inputs. If the CSVs are generated, add the generation step after checkout and before the comparison.

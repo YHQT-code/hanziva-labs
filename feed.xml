@@ -5,11 +5,27 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T22:51:09Z</updated>
+  <updated>2026-12-01T23:01:17Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>gh csv-compare 0.1.1 · GitHub CLI extension</title>
+    <id>https://github.com/YHQT-code/gh-csv-compare/tree/v0.1.1</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/gh-csv-compare"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/gh-csv-compare/tree/v0.1.1"/>
+    <updated>2026-12-01T23:01:17Z</updated>
+    <summary>Compare the same CSV at two local Git revisions by a shared key directly from GitHub CLI.</summary>
+  </entry>
+  <entry>
+    <title>HANZIVA Checks MCP 0.1.0 · official registry listing</title>
+    <id>https://registry.modelcontextprotocol.io/v0.1/servers/io.github.YHQT-code%2Fhanziva-checks-mcp/versions/0.1.0</id>
+    <link rel="alternate" href="https://registry.modelcontextprotocol.io/?q=hanziva-checks-mcp"/>
+    <link rel="related" title="Source or release" href="https://github.com/YHQT-code/hanziva-checks-mcp/releases/tag/v0.1.0"/>
+    <updated>2026-12-01T22:56:41Z</updated>
+    <summary>Find the local StoryGraph and BundleDiff MCP checks in the official MCP Registry.</summary>
+  </entry>
   <entry>
     <title>DataKit CSV Compare 0.3.0 · CLI and CI</title>
     <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-compare-v0.3.0</id>
