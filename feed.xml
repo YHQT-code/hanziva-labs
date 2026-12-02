@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-01T23:51:51Z</updated>
+  <updated>2026-12-02T00:00:36Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry xml:lang="zh-CN">
+    <title>DataKit CSV 对账和合并预检上线简体中文版</title>
+    <id>https://github.com/YHQT-code/hanziva-labs/commit/1447d096c180a3cf6f96635b1729dc0fdecdd13c</id>
+    <link rel="alternate" hreflang="zh-CN" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/"/>
+    <link rel="related" title="CSV 合并预检" href="https://yhqt-code.github.io/hanziva-labs/datakit/join/zh/"/>
+    <updated>2026-12-02T00:00:36Z</updated>
+    <summary>按共同的键列核对两份 CSV，或在合并前预估输出行数并找出重复或未匹配的键。文件只在浏览器中处理，两个工具都附有可直接试用的样例。</summary>
+  </entry>
   <entry>
     <title>DataKit CSV Join Audit 0.2.0 · CLI and CI</title>
     <id>https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.2.0</id>
