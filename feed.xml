@@ -5,11 +5,19 @@
   <id>https://yhqt-code.github.io/hanziva-labs/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://yhqt-code.github.io/hanziva-labs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://yhqt-code.github.io/hanziva-labs/"/>
-  <updated>2026-12-02T00:11:09Z</updated>
+  <updated>2026-12-02T00:16:24Z</updated>
   <author>
     <name>HANZIVA Labs</name>
     <uri>https://yhqt-code.github.io/hanziva-labs/</uri>
   </author>
+  <entry>
+    <title>FileLedger and RunReceipt · Homebrew tap</title>
+    <id>https://github.com/YHQT-code/homebrew-hanziva/commit/54fe805f5db1842c969af436d7f319d901061d5e</id>
+    <link rel="alternate" href="https://github.com/YHQT-code/homebrew-hanziva#fileledger"/>
+    <link rel="related" title="Install RunReceipt" href="https://github.com/YHQT-code/homebrew-hanziva#runreceipt"/>
+    <updated>2026-12-02T00:16:24Z</updated>
+    <summary>Install FileLedger or RunReceipt through the HANZIVA Homebrew tap to verify files in a delivery or record and check the inputs and outputs of a local command.</summary>
+  </entry>
   <entry>
     <title>CSV Review Starter for GitHub Actions</title>
     <id>https://github.com/YHQT-code/csv-review-starter/commit/7f12d7912422ab4b7bcfd025ff76a5a3216d949d</id>
