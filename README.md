@@ -8,6 +8,12 @@ Follow published releases and major browser updates in a feed reader. [Atom feed
 
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`. The page needs no build, dependencies, or runtime scripts.
 
+## Start CSV review in GitHub Actions
+
+CSV Review Starter runs CSV Compare and CSV Join Audit together on synthetic orders and shipments. Create a repository from the template to review row changes and catch unsafe joins before merging. [Browse the starter](https://github.com/YHQT-code/csv-review-starter) · [Use this template](https://github.com/YHQT-code/csv-review-starter/generate)
+
+To configure either action individually, see [CSV comparison](#check-csv-changes-in-github-actions) or [join auditing](#check-csv-joins-in-github-actions).
+
 ## DataKit CSV Compare
 
 Compare two local CSV files by a shared key column. The tool preserves leading zeroes and shows changed cells even when rows and columns have been reordered. [Open CSV Compare](https://yhqt-code.github.io/hanziva-labs/datakit/compare/) · [中文 CSV 对账工具](https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/)
