@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HANZIVA Labs | Open-source projects</title>
-  <meta name="description" content="Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.">
+  <title>HANZIVA Labs | Local-first data &amp; verifiable delivery tools</title>
+  <meta name="description" content="Local-first open-source tools from HANZIVA Labs for CSV reconciliation, tabular data cleaning, SHA-256 file delivery verification, and CI/MCP checks.">
   <meta name="theme-color" content="#f4f5fa">
   <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/">
   <link rel="alternate" type="application/atom+xml" title="HANZIVA Labs project updates" href="feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HANZIVA Labs">
-  <meta property="og:title" content="HANZIVA Labs | Open-source projects">
-  <meta property="og:description" content="Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.">
+  <meta property="og:title" content="HANZIVA Labs | Local-first data &amp; verifiable delivery tools">
+  <meta property="og:description" content="Reconcile CSVs by key, audit joins before merging, clean tabular data locally with DataKit, and verify file handoffs with SHA-256 manifests.">
   <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/">
-  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-labs/assets/storygraph.jpg">
-  <meta property="og:image:width" content="1086">
-  <meta property="og:image:height" content="570">
-  <meta property="og:image:alt" content="A lit ferry approaches through the fog in the StoryGraph demo.">
+  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-labs/assets/datakit-compare.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DataKit CSV Compare showing row change counts and key-matched cell diffs with leading zeroes preserved.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "HANZIVA Labs | Open-source projects",
+    "name": "HANZIVA Labs | Local-first data & verifiable delivery tools",
     "url": "https://yhqt-code.github.io/hanziva-labs/",
-    "description": "Play a daily puzzle or branching story, compare file deliveries, and explore local-first open-source tools from HANZIVA Labs.",
+    "description": "Local-first open-source tools from HANZIVA Labs for CSV reconciliation, tabular data cleaning, SHA-256 file delivery verification, and CI/MCP checks.",
     "inLanguage": "en",
     "mainEntity": {
       "@type": "ItemList",
@@ -36,11 +36,11 @@
           "@type": "ListItem",
           "position": 1,
           "item": {
-            "@type": "WebApplication",
-            "name": "StoryGraph",
-            "url": "https://yhqt-code.github.io/hanziva-storygraph/demo/",
-            "sameAs": "https://github.com/YHQT-code/hanziva-storygraph",
-            "description": "Play a branching story, choose a route for the ferry, and share the ending you reach.",
+            "@type": "SoftwareApplication",
+            "name": "DataKit",
+            "url": "https://yhqt-code.github.io/hanziva-labs/datakit/compare/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-datakit",
+            "description": "Clean, validate, and reconcile tabular data with a local-first workbench and browser CSV tools.",
             "license": "https://spdx.org/licenses/MIT.html"
           }
         },
@@ -52,37 +52,13 @@
             "name": "BundleDiff",
             "url": "https://yhqt-code.github.io/hanziva-bundlediff/?example=1",
             "sameAs": "https://github.com/YHQT-code/hanziva-bundlediff",
-            "description": "Compare two file manifests and check a run receipt in your browser.",
+            "description": "Compare two file manifests or local folders and check a run receipt in your browser.",
             "license": "https://spdx.org/licenses/MIT.html"
           }
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "item": {
-            "@type": "GameApplication",
-            "name": "Ridge Relay",
-            "url": "https://yhqt-code.github.io/hanziva-ridge-relay/",
-            "sameAs": "https://github.com/YHQT-code/hanziva-ridge-relay",
-            "description": "Find the one route across a six-column mountain ridge in a daily puzzle.",
-            "license": "https://spdx.org/licenses/MIT.html"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "SoftwareApplication",
-            "name": "DataKit",
-            "url": "https://yhqt-code.github.io/hanziva-datakit/",
-            "sameAs": "https://github.com/YHQT-code/hanziva-datakit",
-            "description": "Clean, validate, and reconcile tabular data with a local-first workbench.",
-            "license": "https://spdx.org/licenses/MIT.html"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
           "item": {
             "@type": "SoftwareApplication",
             "name": "FileLedger",
@@ -93,7 +69,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 4,
           "item": {
             "@type": "SoftwareApplication",
             "name": "RunReceipt",
@@ -104,12 +80,36 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 5,
           "item": {
             "@type": "SoftwareApplication",
             "name": "HANZIVA Checks MCP",
             "url": "https://github.com/YHQT-code/hanziva-checks-mcp",
-            "description": "Check branching stories, compare file manifests, and audit CSV joins from an MCP client.",
+            "description": "Audit CSV joins, compare file manifests, and check branching stories from a local MCP client.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebApplication",
+            "name": "StoryGraph",
+            "url": "https://yhqt-code.github.io/hanziva-storygraph/workbench/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-storygraph",
+            "description": "Check branching JSON or static Twee stories for broken links and unreachable scenes, and play the ferry demo.",
+            "license": "https://spdx.org/licenses/MIT.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "GameApplication",
+            "name": "Ridge Relay",
+            "url": "https://yhqt-code.github.io/hanziva-ridge-relay/",
+            "sameAs": "https://github.com/YHQT-code/hanziva-ridge-relay",
+            "description": "Find the one route across a six-column mountain ridge in a daily puzzle.",
             "license": "https://spdx.org/licenses/MIT.html"
           }
         }
@@ -123,7 +123,8 @@
   <header class="masthead frame">
     <a class="wordmark" href="./"><span class="lab-mark" aria-hidden="true"></span>HANZIVA Labs</a>
     <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
+      <a href="#projects">Tools</a>
+      <a href="#integrations">CI &amp; MCP</a>
       <a href="https://github.com/YHQT-code?tab=repositories">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -131,37 +132,42 @@
   <main class="frame" id="main" tabindex="-1">
     <div class="hero">
       <div class="hero-intro">
-        <h1>Open source you can try.</h1>
-        <p>Play a daily puzzle or branching story, compare file deliveries, and explore local-first data tools.</p>
-        <a class="button button-dark" href="https://yhqt-code.github.io/hanziva-ridge-relay/">Play today’s puzzle <span aria-hidden="true">↗</span></a>
+        <h1>Local-first data &amp; delivery tools.</h1>
+        <p>Reconcile CSVs by exact key, audit joins before merging, clean messy tables, and verify file handoffs with SHA-256 manifests—all offline or in CI.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="datakit/compare/">Compare CSVs now <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="datakit/join/">Audit a CSV join <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      <article class="story-feature" aria-labelledby="storygraph-title">
-        <img src="assets/storygraph.jpg" width="1086" height="570" alt="A warm-lit ferry approaches a dock through fog at dawn.">
+      <article class="story-feature" aria-labelledby="datakit-title">
+        <img src="assets/datakit-compare.jpg" width="1200" height="630" alt="DataKit CSV Compare sample showing added, removed, modified, and unchanged rows with exact text keys.">
         <div class="story-caption">
           <div>
-            <h2 id="storygraph-title">StoryGraph</h2>
-            <p>Choose a route for the ferry, then share the ending you reach.</p>
+            <h2 id="datakit-title">DataKit</h2>
+            <p>Local-first workbench and browser CSV utilities that preserve leading zeroes, catch schema drift, and verify every export.</p>
           </div>
           <div class="project-links">
-            <a href="https://yhqt-code.github.io/hanziva-storygraph/demo/">Play the story <span aria-hidden="true">↗</span></a>
-            <a href="https://yhqt-code.github.io/hanziva-storygraph/workbench/">Check a story <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-storygraph/releases/download/web-v0.4.0/storygraph-review-sample.html">Download sample review <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-storygraph" aria-label="StoryGraph source">Source <span aria-hidden="true">↗</span></a>
+            <a href="datakit/#try-it">7-order repair <span aria-hidden="true">↗</span></a>
+            <a href="datakit/compare/zh/" lang="zh-CN">中文对账 <span aria-hidden="true">↗</span></a>
+            <a href="datakit/join/zh/" lang="zh-CN">中文合并预检 <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-datakit/" lang="zh-CN">中文演示 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-datakit" aria-label="DataKit source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
     </div>
 
     <section id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">Projects</h2>
+      <h2 class="section-title" id="projects-title">Core data &amp; delivery tools</h2>
       <article class="bundle-feature" aria-labelledby="bundlediff-title">
         <div class="bundle-copy">
           <h3 id="bundlediff-title">BundleDiff</h3>
-          <p>Which file changed without changing size? Compare two manifests and check a run receipt in your browser.</p>
+          <p>Which file changed without changing size? Compare local folders or FileLedger manifests and check a run receipt in your browser.</p>
           <div class="project-links">
             <a class="button button-dark" href="https://yhqt-code.github.io/hanziva-bundlediff/?example=1">Try the sample <span aria-hidden="true">↗</span></a>
             <a href="https://yhqt-code.github.io/hanziva-bundlediff/verify/">Verify a download <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-bundlediff/folders/">Folder manifests <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-bundlediff" aria-label="BundleDiff source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -171,46 +177,21 @@
       </article>
 
       <div class="tool-grid">
-        <article class="tool" aria-labelledby="ridge-relay-title">
-          <h3 id="ridge-relay-title">Ridge Relay</h3>
-          <p>Find the one route across a six-column mountain ridge. A UTC date opens the same board for everyone.</p>
-          <div class="project-links">
-            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/">Play the puzzle <span aria-hidden="true">↗</span></a>
-            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/">Weekly challenge <span aria-hidden="true">↗</span></a>
-            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/es/" lang="es">Jugar en español <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-ridge-relay" aria-label="Ridge Relay source">Source <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="tool" aria-labelledby="datakit-title">
-          <h3 id="datakit-title">DataKit</h3>
-          <p>Clean, validate, and reconcile tabular data with a local-first workbench.</p>
-          <div class="project-links">
-            <a href="datakit/#try-it">Try the data repair <span aria-hidden="true">↗</span></a>
-            <a href="datakit/compare/">Compare CSVs by key <span aria-hidden="true">↗</span></a>
-            <a href="datakit/join/">Audit a CSV join <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/gh-csv-compare">Compare CSVs in Git <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/csv-review-starter">CSV review starter for CI <span aria-hidden="true">↗</span></a>
-            <a href="datakit/compare/zh/" lang="zh-CN">CSV 对账工具 <span aria-hidden="true">↗</span></a>
-            <a href="datakit/join/zh/" lang="zh-CN">CSV 合并预检 <span aria-hidden="true">↗</span></a>
-            <a href="https://yhqt-code.github.io/hanziva-datakit/" lang="zh-CN">中文演示 <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-datakit" aria-label="DataKit source">Source <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
         <article class="tool" aria-labelledby="fileledger-title">
           <h3 id="fileledger-title">FileLedger</h3>
-          <p>Create a SHA-256 manifest and verify that a delivered folder matches it.</p>
+          <p>Create a deterministic SHA-256 manifest and verify that a delivered folder matches it—finding missing, extra, or silently modified files.</p>
           <div class="project-links">
-            <a href="https://yhqt-code.github.io/hanziva-bundlediff/folders/">Create or verify a manifest <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-fileledger#see-a-handoff-in-under-a-minute">Try a handoff <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-bundlediff/folders/">Create or verify in browser <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-fileledger#see-a-handoff-in-under-a-minute">1-minute demo <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/homebrew-hanziva#fileledger" aria-label="Install FileLedger with Homebrew">Homebrew <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-fileledger" aria-label="FileLedger source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="tool" aria-labelledby="runreceipt-title">
           <h3 id="runreceipt-title">RunReceipt</h3>
-          <p>Record a command's inputs, outputs, and exit status so you can check them later.</p>
+          <p>Record a local command's inputs, outputs, and exit status as a verifiable SHA-256 receipt you can re-check after handoff.</p>
           <div class="project-links">
-            <a href="https://yhqt-code.github.io/hanziva-bundlediff/?example=1#receipt-results">Check a sample receipt in your browser <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-bundlediff/?example=1#receipt-results">Check a sample receipt <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-runreceipt#try-the-demo">Try the CLI demo <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/homebrew-hanziva#runreceipt" aria-label="Install RunReceipt with Homebrew">Homebrew <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-runreceipt" aria-label="RunReceipt source">Source <span aria-hidden="true">↗</span></a>
@@ -220,41 +201,65 @@
     </section>
 
     <section class="integrations" id="integrations" aria-labelledby="integrations-title">
-      <h2 id="integrations-title" class="section-title">Use in your project</h2>
+      <h2 id="integrations-title" class="section-title">Use in CI, CLI &amp; AI editors</h2>
       <div class="tool-grid">
+        <article class="tool" id="csv-ci">
+          <h3>Review CSVs in Git &amp; PRs</h3>
+          <p>Block unsafe many-to-many joins and summarize row changes in GitHub Actions or across local Git revisions.</p>
+          <div class="project-links">
+            <a href="https://github.com/YHQT-code/csv-review-starter">CSV Review Starter <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/gh-csv-compare">gh csv-compare <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-labs#check-csv-changes-in-github-actions">Actions docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
         <article class="tool" id="mcp">
           <h3>HANZIVA Checks MCP</h3>
-          <p>Check branching stories, compare file manifests, or audit CSV joins from your MCP client.</p>
+          <p>Audit CSV joins, compare FileLedger manifests, or check branching stories locally from Claude Code, Codex, Copilot, Antigravity, or Gemini CLI.</p>
           <div class="project-links">
-            <a href="https://github.com/YHQT-code/hanziva-checks-mcp#connect-an-mcp-client">Connect your client <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-checks-mcp#install-as-an-editor-plugin">Install editor plugin <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-checks-mcp/releases/tag/v0.2.0">Download packages <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-checks-mcp#connect-an-mcp-client">Connect MCP client <span aria-hidden="true">↗</span></a>
             <a href="https://registry.modelcontextprotocol.io/?q=hanziva-checks-mcp">Official MCP Registry <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="tool">
-          <h3>Automate story checks</h3>
-          <p>Catch broken links and branches with no ending in checked-in JSON or static Twee stories.</p>
-          <div class="project-links">
-            <a href="https://github.com/YHQT-code/hanziva-storygraph#check-stories-in-github-actions">StoryGraph Action <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-storygraph#check-a-story-from-a-node-terminal">Node CLI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="tool">
           <h3>Compare delivery manifests</h3>
-          <p>Check which files changed between two builds and decide whether differences should fail CI.</p>
+          <p>Check which files changed between two builds in CI or install native binaries with Go, Homebrew, or Scoop.</p>
           <div class="project-links">
             <a href="https://github.com/YHQT-code/hanziva-bundlediff#check-manifests-in-github-actions">BundleDiff Action <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-bundlediff#compare-manifests-from-a-terminal">Node CLI <span aria-hidden="true">↗</span></a>
             <a href="https://pkg.go.dev/github.com/yhqt-code/hanziva-bundlediff/go@v0.1.0">Go package <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/YHQT-code/hanziva-bundlediff#install-with-homebrew">Homebrew <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/homebrew-hanziva">Homebrew tap <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/YHQT-code/hanziva-scoop#install-bundlediff">Windows Scoop <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article class="tool">
-          <h3>Embed the daily puzzle</h3>
-          <p>Put a playable Ridge Relay board into an article or site that supports iframes.</p>
-          <div class="project-links"><a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/">Ridge Relay embed builder <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="integrations interactive-shelf" id="interactive" aria-labelledby="interactive-title">
+      <div class="section-head">
+        <h2 id="interactive-title" class="section-title">Independent interactive demos</h2>
+        <p class="section-note">Standalone open-source works in maintenance mode.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool" aria-labelledby="storygraph-title">
+          <h3 id="storygraph-title">StoryGraph</h3>
+          <p>Check branching JSON or static Twine/Twee stories for broken links and unreachable scenes, export offline HTML reviews, or play the ferry demo.</p>
+          <div class="project-links">
+            <a href="https://yhqt-code.github.io/hanziva-storygraph/workbench/">Check a story <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-storygraph/demo/">Play the story <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-storygraph#check-stories-in-github-actions">GitHub Action <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-storygraph" aria-label="StoryGraph source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="tool" aria-labelledby="ridge-relay-title">
+          <h3 id="ridge-relay-title">Ridge Relay</h3>
+          <p>Daily 6×6 route puzzle across a mountain ridge in English, 简体中文, and Español, with spoiler-free QR result cards and iframe embeds.</p>
+          <div class="project-links">
+            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/">Play today’s puzzle <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/">Weekly challenge <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/es/" lang="es">Jugar en español <span aria-hidden="true">↗</span></a>
+            <a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/">Embed <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/YHQT-code/hanziva-ridge-relay" aria-label="Ridge Relay source">Source <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </section>
@@ -264,6 +269,7 @@
     <p>HANZIVA Labs</p>
     <a href="contribute/">Contribute</a>
     <nav class="footer-links" aria-label="Catalog resources">
+      <a href="https://github.com/YHQT-code/hanziva-labs/blob/main/PORTFOLIO.md">Portfolio &amp; governance</a>
       <a href="feed.xml" type="application/atom+xml">Project updates (Atom)</a>
       <a href="https://github.com/YHQT-code/hanziva-labs">Catalog source on GitHub <span aria-hidden="true">↗</span></a>
     </nav>

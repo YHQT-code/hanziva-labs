@@ -1,6 +1,6 @@
 # HANZIVA Labs
 
-A static catalog of playable demos and open-source projects from HANZIVA Labs. [Browse the catalog](https://yhqt-code.github.io/hanziva-labs/)
+A static catalog of open-source projects and browser CSV tools from HANZIVA Labs. [Browse the catalog](https://yhqt-code.github.io/hanziva-labs/) · [Portfolio & governance](PORTFOLIO.md)
 
 Follow published releases and major browser updates in a feed reader. [Atom feed](https://yhqt-code.github.io/hanziva-labs/feed.xml)
 
@@ -107,7 +107,8 @@ For a public release or major browser update, add an entry to `feed.xml` with it
 
 ## Artwork and license
 
-Catalog source is MIT licensed. The two previews are local copies from the corresponding HANZIVA Labs project repository and retain their upstream license notices.
+Catalog source is MIT licensed. Previews are generated from HANZIVA Labs repositories under their respective MIT licenses:
 
-- The ferry scene is the public StoryGraph demo cover. [Artwork source](https://github.com/YHQT-code/hanziva-storygraph/blob/3d24147/demo/share.jpg) · [Upstream license](assets/LICENSE.storygraph.txt)
+- `assets/datakit-compare.jpg` is a browser capture of DataKit CSV Compare's built-in sample from this repository.
 - The screenshot shows BundleDiff's built-in sample. [Image source](https://github.com/YHQT-code/hanziva-bundlediff/blob/2b44515/assets/preview.jpg) · [Upstream license](assets/LICENSE.bundlediff.txt)
+- The ferry scene is the public StoryGraph demo cover. [Artwork source](https://github.com/YHQT-code/hanziva-storygraph/blob/3d24147/demo/share.jpg) · [Upstream license](assets/LICENSE.storygraph.txt)

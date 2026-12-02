@@ -60,6 +60,7 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 700;
   letter-spacing: -.035em;
   text-decoration: none;
+  white-space: nowrap;
 }
 .lab-mark {
   width: 1.2rem;
@@ -92,6 +93,7 @@ h1, h2, h3, p { margin: 0; }
   font-size: clamp(1.06rem, 1.65vw, 1.28rem);
   line-height: 1.5;
 }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -107,6 +109,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .button-dark { background: var(--ink); color: white; }
 .button-dark:hover { background: #374266; }
+.button-quiet { border: 1px solid #c5cde2; background: white; color: var(--ink); }
+.button-quiet:hover { background: #eef1fb; }
 
 .story-feature {
   overflow: hidden;
@@ -168,6 +172,9 @@ h1, h2, h3, p { margin: 0; }
 .tool p { max-width: 33ch; color: var(--muted); line-height: 1.55; }
 .integrations { margin-top: clamp(2.4rem, 6vw, 4rem); }
 .integrations .tool-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 0; }
+.interactive-shelf .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; margin-bottom: .35rem; }
+.interactive-shelf .section-title { margin-bottom: 0; }
+.section-note { color: var(--muted); font-size: .94rem; }
 .footer {
   display: flex;
   flex-wrap: wrap;
