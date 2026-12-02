@@ -1,14 +1,11 @@
 import { parseCSV } from './parse.mjs';
 import { compareCSV } from './compare.mjs';
+import { compareMessages } from './messages.mjs';
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const PAGE_SIZE = 25;
-const STATUS_LABELS = {
-  added: 'Added',
-  removed: 'Removed',
-  modified: 'Modified',
-  unchanged: 'Unchanged',
-};
+const locale = document.documentElement.lang;
+const messages = compareMessages[locale] ?? compareMessages.en;
 
 const SAMPLE_BEFORE = `order_id,amount,event_date
 00123,0.10,2026-11-01
@@ -25,6 +22,9 @@ const byId = id => document.getElementById(id);
 const form = byId('compare-form');
 const files = { before: byId('before-file'), after: byId('after-file') };
 const fileNames = { before: byId('before-name'), after: byId('after-name') };
+const emptyFileNames = Object.fromEntries(
+  Object.entries(fileNames).map(([side, output]) => [side, output?.textContent.trim()]),
+);
 const keyColumn = byId('key-column');
 const compareButton = byId('compare-button');
 const loadSample = byId('load-sample');
@@ -38,7 +38,7 @@ const pageSummary = byId('page-summary');
 const downloadReport = byId('download-report');
 const includeReportDetails = byId('include-report-details');
 const reportStatus = byId('report-status');
-const counters = Object.keys(STATUS_LABELS).map(key => [key, byId('count-' + key)]);
+const counters = Object.keys(messages.rowStatus).map(key => [key, byId('count-' + key)]);
 
 const newInput = () => ({ table: null, pending: false, error: '', name: '' });
 const input = { before: newInput(), after: newInput() };
@@ -69,7 +69,7 @@ function clearResults() {
 function updateForm() {
   if (keyColumn.value) preferredKey = keyColumn.value;
   for (const [side, output] of Object.entries(fileNames)) {
-    if (output) output.textContent = input[side].name;
+    if (output) output.textContent = input[side].name || emptyFileNames[side];
   }
   const { before, after } = input;
   const tablesReady = Boolean(before.table && after.table);
@@ -83,13 +83,13 @@ function updateForm() {
   if (before.error || after.error) {
     setStatus([before.error, after.error].filter(Boolean).join(' '), true);
   } else if (before.pending || after.pending) {
-    setStatus('Reading CSV files locally…');
+    setStatus(messages.reading);
   } else if (keys.length) {
-    setStatus('Choose a key column, then compare the files.');
+    setStatus(messages.chooseKey);
   } else if (tablesReady) {
-    setStatus('The files have no column name in common.', true);
+    setStatus(messages.noCommonColumn, true);
   } else {
-    setStatus('Choose two CSV files or load the sample.');
+    setStatus(messages.chooseFiles);
   }
 }
 
@@ -103,10 +103,10 @@ async function readFile(side) {
     return;
   }
 
-  const label = side === 'before' ? 'Before CSV' : 'After CSV';
+  const label = messages.fileName[side];
   state.name = file.name;
   if (file.size > MAX_FILE_BYTES) {
-    state.error = `${label} exceeds the 2 MiB file limit.`;
+    state.error = messages.fileTooLarge(label);
     updateForm();
     return;
   }
@@ -119,7 +119,7 @@ async function readFile(side) {
     try {
       bytes = await file.arrayBuffer();
     } catch {
-      throw new Error('The selected file could not be read.');
+      throw new Error(messages.cannotRead);
     }
     if (input[side] !== state) return;
 
@@ -127,12 +127,12 @@ async function readFile(side) {
     try {
       text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     } catch {
-      throw new Error('Use a UTF-8 encoded file.');
+      throw new Error(messages.invalidEncoding);
     }
-    state.table = parseCSV(text);
+    state.table = parseCSV(text, locale);
   } catch (error) {
     if (input[side] !== state) return;
-    state.error = `${label}. ${error.message || 'The selected file could not be read.'}`;
+    state.error = messages.fileError(label, error.message || messages.cannotRead);
   } finally {
     if (input[side] === state) {
       state.pending = false;
@@ -153,12 +153,12 @@ function resetInputs() {
 
 loadSample.addEventListener('click', () => {
   resetInputs();
-  input.before.table = parseCSV(SAMPLE_BEFORE);
-  input.after.table = parseCSV(SAMPLE_AFTER);
-  input.before.name = 'Sample before CSV';
-  input.after.name = 'Sample after CSV';
+  input.before.table = parseCSV(SAMPLE_BEFORE, locale);
+  input.after.table = parseCSV(SAMPLE_AFTER, locale);
+  input.before.name = messages.sampleName.before;
+  input.after.name = messages.sampleName.after;
   updateForm();
-  setStatus('Sample files loaded. Select Compare to match the orders by order_id.');
+  setStatus(messages.sampleReady);
 });
 
 for (const [side, file] of Object.entries(files)) {
@@ -184,9 +184,9 @@ function changedCells(changes) {
     const oldValue = document.createElement('span');
     const newValue = document.createElement('span');
     oldValue.dir = newValue.dir = 'auto';
-    name.textContent = column + ': ';
-    oldValue.textContent = before === '' ? '[empty]' : before;
-    newValue.textContent = after === '' ? '[empty]' : after;
+    name.textContent = messages.changedColumn(column);
+    oldValue.textContent = before === '' ? messages.emptyValue : before;
+    newValue.textContent = after === '' ? messages.emptyValue : after;
     item.append(name, oldValue, ' → ', newValue);
     list.append(item);
   }
@@ -202,7 +202,7 @@ function appendResult(row, container) {
   key.scope = 'row';
   key.dir = 'auto';
   key.textContent = row.key;
-  rowStatus.textContent = STATUS_LABELS[row.status];
+  rowStatus.textContent = messages.rowStatus[row.status];
   changes.append(changedCells(row.changes));
   tr.append(key, rowStatus, changes);
   container.append(tr);
@@ -216,7 +216,7 @@ function renderPage() {
   resultRows.replaceChildren(fragment);
   prevButton.disabled = page === 0;
   nextButton.disabled = end >= displayedRows.length;
-  pageSummary.textContent = end ? `Rows ${offset + 1}–${end} of ${displayedRows.length}` : 'No rows in this view.';
+  pageSummary.textContent = end ? messages.pageSummary(offset + 1, end, displayedRows.length) : messages.noRows;
 }
 
 function applyFilter() {
@@ -256,7 +256,7 @@ downloadReport?.addEventListener('click', () => {
     document.body.append(link);
     link.click();
     if (reportStatus) {
-      reportStatus.textContent = withDetails ? 'JSON report prepared with row details.' : 'Summary JSON prepared with counts only.';
+      reportStatus.textContent = withDetails ? messages.detailReportReady : messages.summaryReportReady;
     }
   } finally {
     link.remove();
@@ -270,7 +270,7 @@ form.addEventListener('submit', event => {
   clearResults();
   try {
     const key = keyColumn.value;
-    report = { ...compareCSV(input.before.table, input.after.table, key), keyColumn: key };
+    report = { ...compareCSV(input.before.table, input.after.table, key, messages.diagnostics), keyColumn: key };
   } catch (error) {
     setStatus(error.message, true);
     return;
@@ -284,7 +284,7 @@ form.addEventListener('submit', event => {
     downloadReport.disabled = false;
     includeReportDetails.disabled = false;
   }
-  setStatus('Comparison complete.');
+  setStatus(messages.complete);
 });
 
 updateForm();

@@ -10,7 +10,7 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 ## DataKit CSV Compare
 
-Compare two local CSV files by a shared key column. The tool preserves leading zeroes and shows changed cells even when rows and columns have been reordered. [Open CSV Compare](https://yhqt-code.github.io/hanziva-labs/datakit/compare/)
+Compare two local CSV files by a shared key column. The tool preserves leading zeroes and shows changed cells even when rows and columns have been reordered. [Open CSV Compare](https://yhqt-code.github.io/hanziva-labs/datakit/compare/) · [中文 CSV 对账工具](https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/)
 
 CSV Compare can download a JSON summary with the four counts. Select **Include row keys and changed cell values** before downloading to include the exact matching keys and changed cells.
 
@@ -53,7 +53,7 @@ The action compares only workspace-local files. It publishes the counts `added`,
 
 Estimate row counts for inner, left, right, and full joins before you merge two CSV files. Choose up to three pairs of key columns. The headers can differ between files. The audit matches keys as exact text, shows duplicates and unmatched keys, and counts rows with blank key fields.
 
-Files are processed in your browser. The downloadable JSON report contains counts only. [Open CSV Join Audit](https://yhqt-code.github.io/hanziva-labs/datakit/join/) · [Offline HTML and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.1.0)
+Files are processed in your browser. The downloadable JSON report contains counts only. [Open CSV Join Audit](https://yhqt-code.github.io/hanziva-labs/datakit/join/) · [中文 CSV 合并预检](https://yhqt-code.github.io/hanziva-labs/datakit/join/zh/) · [Offline HTML and checksum](https://github.com/YHQT-code/hanziva-labs/releases/tag/csv-join-audit-v0.1.0)
 
 Build the single-file edition with `node datakit/join/package.mjs ./datakit-csv-join-audit.html`.
 

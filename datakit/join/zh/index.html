@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="合并两份 CSV 前检查连接键，找出重复或未匹配的键，预估内连接、左连接、右连接和全外连接的行数。文件仅在浏览器中处理。">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/datakit/join/zh/">
+  <link rel="alternate" hreflang="en" href="https://yhqt-code.github.io/hanziva-labs/datakit/join/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yhqt-code.github.io/hanziva-labs/datakit/join/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSV 连接预检 · DataKit">
+  <meta property="og:description" content="合并 CSV 前检查重复键、未匹配键和预计输出行数。CSV 文件仅在浏览器中处理。">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/datakit/join/zh/">
+  <title>CSV 连接预检 · DataKit</title>
+  <link rel="stylesheet" href="../join.css">
+  <script type="module" src="../app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到连接预检</a>
+  <header class="frame masthead">
+    <a class="brand" href="https://yhqt-code.github.io/hanziva-labs/datakit/">DataKit</a>
+    <nav aria-label="项目导航">
+      <a href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/">CSV 差异对比</a>
+      <a data-hosted-only href="https://github.com/YHQT-code/hanziva-labs#run-csv-join-audit-in-a-terminal">终端和 GitHub Actions 用法（英文）</a>
+      <a href="https://yhqt-code.github.io/hanziva-labs/">HANZIVA Labs</a>
+      <a data-hosted-only href="https://yhqt-code.github.io/hanziva-labs/datakit/join/" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+
+  <main class="frame" id="main" tabindex="-1">
+    <header class="intro">
+      <h1>CSV 连接预检</h1>
+      <p>合并前预估输出行数，找出重复或未匹配的连接键。CSV 文件仅在浏览器中处理。</p>
+      <a class="offline-link" data-hosted-only href="https://github.com/YHQT-code/hanziva-labs/releases/download/csv-join-audit-v0.1.0/datakit-csv-join-audit.html">下载离线 HTML（英文）</a>
+    </header>
+
+    <noscript><p class="notice">请启用 JavaScript 以检查 CSV 文件。</p></noscript>
+    <form class="workspace" id="join-form" aria-labelledby="inputs-title">
+      <div class="section-header">
+        <h2 id="inputs-title">选择两份 CSV 文件</h2>
+        <button class="secondary" type="button" id="load-sample">载入示例</button>
+      </div>
+      <p class="muted" id="file-limits">请使用逗号分隔、带表头的 UTF-8 CSV。每个文件最多 2 MiB、20,000 行数据和 100 列。</p>
+      <div class="file-pair">
+        <label class="file-slot">
+          <span class="file-label" id="left-label">左表 CSV</span>
+          <span class="file-name" id="left-name">请选择文件</span>
+          <span class="file-action" aria-hidden="true">浏览</span>
+          <input type="file" id="left-file" accept=".csv,text/csv" aria-labelledby="left-label" aria-describedby="left-name file-limits">
+        </label>
+        <label class="file-slot">
+          <span class="file-label" id="right-label">右表 CSV</span>
+          <span class="file-name" id="right-name">请选择文件</span>
+          <span class="file-action" aria-hidden="true">浏览</span>
+          <input type="file" id="right-file" accept=".csv,text/csv" aria-labelledby="right-label" aria-describedby="right-name file-limits">
+        </label>
+      </div>
+
+      <fieldset class="key-fields" aria-describedby="key-help">
+        <legend>选取连接列</legend>
+        <p class="muted" id="key-help">最多选择三组对应列，两张表的列名可以不同。只有选定列的值全部完全相同，两行才会匹配。</p>
+        <div class="key-pairs" id="pair-list"></div>
+        <template id="key-pair-template">
+          <div class="key-pair">
+            <label class="key-field">
+              <span>左表列</span>
+              <select data-left-key></select>
+            </label>
+            <label class="key-field">
+              <span>右表列</span>
+              <select data-right-key></select>
+            </label>
+            <button class="plain remove-pair" type="button" data-remove-pair>移除这组</button>
+          </div>
+        </template>
+        <button class="secondary" type="button" id="add-pair" disabled>添加一组连接列</button>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="primary" type="submit" id="audit-button" disabled>检查连接</button>
+        <button class="plain" type="reset">清空</button>
+      </div>
+      <p class="status" id="join-status" role="status" aria-atomic="true">请选择两份 CSV 文件，或载入示例。</p>
+    </form>
+
+    <section class="results" id="join-results" aria-labelledby="results-title" hidden>
+      <div class="projection-panel">
+        <h2 id="results-title">预计连接行数</h2>
+        <dl class="projection-grid">
+          <div><dt>内连接</dt><dd id="projected-inner">—</dd></div>
+          <div><dt>左连接</dt><dd id="projected-left">—</dd></div>
+          <div><dt>右连接</dt><dd id="projected-right">—</dd></div>
+          <div><dt>全外连接</dt><dd id="projected-full">—</dd></div>
+        </dl>
+      </div>
+      <div class="result-body">
+        <h3>连接键与行数统计</h3>
+        <dl class="summary-grid">
+          <div><dt>左表总行数</dt><dd id="rows-left">—</dd></div>
+          <div><dt>右表总行数</dt><dd id="rows-right">—</dd></div>
+          <div><dt>左表键值为空的行</dt><dd id="rows-left-blank">—</dd></div>
+          <div><dt>右表键值为空的行</dt><dd id="rows-right-blank">—</dd></div>
+          <div><dt>左表未匹配的行</dt><dd id="rows-left-unmatched">—</dd></div>
+          <div><dt>右表未匹配的行</dt><dd id="rows-right-unmatched">—</dd></div>
+          <div><dt>匹配的键</dt><dd id="keys-matched">—</dd></div>
+          <div><dt>多对多的键</dt><dd id="keys-many-to-many">—</dd></div>
+          <div><dt>左表重复的键</dt><dd id="keys-duplicate-left">—</dd></div>
+          <div><dt>右表重复的键</dt><dd id="keys-duplicate-right">—</dd></div>
+          <div><dt>仅在左表的键</dt><dd id="keys-left-only">—</dd></div>
+          <div><dt>仅在右表的键</dt><dd id="keys-right-only">—</dd></div>
+        </dl>
+        <p class="muted counts-note">未匹配的行数包括任一连接列为空或仅含空白字符的行。</p>
+
+        <div class="section-header group-header">
+          <h3>查看连接键明细</h3>
+          <label class="group-select" for="group-filter">
+            <span>筛选连接键</span>
+            <select id="group-filter">
+              <option value="many-to-many">多对多</option>
+              <option value="duplicates">任一表有重复</option>
+              <option value="left-only">仅在左表</option>
+              <option value="right-only">仅在右表</option>
+              <option value="all">全部非空键</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted" id="group-summary" role="status" aria-atomic="true"></p>
+        <div class="table-scroll" role="region" aria-labelledby="key-table-caption" tabindex="0">
+          <table class="groups-table">
+            <caption class="visually-hidden" id="key-table-caption">每组连接键在左右表中的行数和匹配后产生的行数</caption>
+            <thead>
+              <tr><th scope="col">连接键</th><th scope="col">左表行数</th><th scope="col">右表行数</th><th scope="col">匹配行数</th></tr>
+            </thead>
+            <tbody id="group-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="report">
+          <p class="muted" id="report-help">JSON 报告仅包含汇总计数。</p>
+          <button class="secondary" type="button" id="download-report" aria-describedby="report-help" disabled>下载 JSON 报告</button>
+        </div>
+        <p class="status report-status" id="report-status" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">行数如何计算</h2>
+      <p>如果同一个键在左表出现 2 行、右表出现 3 行，就会产生 6 行匹配结果。内连接保留匹配行。左连接和右连接还分别保留左表或右表中未匹配的行。全外连接保留两张表中未匹配的行。</p>
+      <p>连接键按原始文本精确匹配，所以 <code>001</code> 与 <code>1</code> 是不同的值。任一连接列为空或仅含空白字符的行无法匹配，外连接会将其计为未匹配行。</p>
+    </section>
+  </main>
+</body>
+</html>

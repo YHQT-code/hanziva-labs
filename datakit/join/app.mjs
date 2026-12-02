@@ -1,11 +1,15 @@
 import { parseCSV } from '../compare/parse.mjs';
 import { auditCSVJoin } from './audit.mjs';
+import { joinMessages } from './messages.mjs';
+
+const locale = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en';
+const messages = joinMessages[locale];
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_KEY_PAIRS = 3;
 const MAX_DISPLAYED_GROUPS = 50;
 const MAX_DISPLAYED_KEY_LENGTH = 160;
-const numberFormat = new Intl.NumberFormat('en-US');
+const numberFormat = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
 
 const SAMPLE_LEFT = `region,order_id,customer
 US,001,North Books
@@ -26,7 +30,7 @@ EU,,3.00
 const byId = id => document.getElementById(id);
 const form = byId('join-form');
 const files = { left: byId('left-file'), right: byId('right-file') };
-const fileLabels = { left: 'Left CSV', right: 'Right CSV' };
+const { fileLabels } = messages;
 const fileNames = { left: byId('left-name'), right: byId('right-name') };
 const emptyFileNames = Object.fromEntries(
   Object.entries(fileNames).map(([side, node]) => [side, node.textContent.trim()]),
@@ -95,7 +99,7 @@ function updateForm() {
     const pairNumber = row.querySelector('[data-pair-number]');
     if (pairNumber) pairNumber.textContent = String(number);
     remove.hidden = pairControls.length === 1;
-    remove.setAttribute('aria-label', `Remove key pair ${number}`);
+    remove.setAttribute('aria-label', messages.removePairLabel(number));
 
     for (const side of sides) {
       const select = selects[side];
@@ -105,11 +109,11 @@ function updateForm() {
         option.disabled = header !== values[side] && used.has(header);
         return option;
       });
-      const placeholder = headers[side].length ? 'Choose a column' : `Choose the ${side} CSV first`;
+      const placeholder = headers[side].length ? messages.chooseColumn : messages.chooseFileFirst(side);
       select.replaceChildren(new Option(placeholder, ''), ...options);
       select.disabled = !headers[side].length;
       select.value = headers[side].length ? values[side] : '';
-      select.setAttribute('aria-label', `${fileLabels[side]} key column for pair ${number}`);
+      select.setAttribute('aria-label', messages.keyColumnLabel(fileLabels[side], number));
     }
   }
 
@@ -119,10 +123,10 @@ function updateForm() {
 
   const errors = sides.map(side => source[side].error).filter(Boolean);
   if (errors.length) setStatus(errors.join(' '), true);
-  else if (sides.some(side => source[side].reading)) setStatus('Reading CSV files locally…');
-  else if (!tablesReady) setStatus('Choose two CSV files or load the sample.');
-  else if (!allKeysSelected) setStatus('Choose the corresponding columns for each key pair.');
-  else setStatus('Ready to audit the selected keys.');
+  else if (sides.some(side => source[side].reading)) setStatus(messages.reading);
+  else if (!tablesReady) setStatus(messages.chooseFiles);
+  else if (!allKeysSelected) setStatus(messages.chooseKeys);
+  else setStatus(messages.ready);
 }
 
 function appendPair(values = { left: '', right: '' }) {
@@ -167,7 +171,7 @@ async function readFile(side) {
 
   state.name = file.name;
   if (file.size > MAX_FILE_BYTES) {
-    state.error = `${fileLabels[side]} exceeds the 2 MiB file limit.`;
+    state.error = messages.fileTooLarge(fileLabels[side]);
     updateForm();
     return;
   }
@@ -179,7 +183,7 @@ async function readFile(side) {
     try {
       bytes = await file.arrayBuffer();
     } catch {
-      throw new Error('The selected file could not be read.');
+      throw new Error(messages.unreadable);
     }
     if (source[side] !== state) return;
 
@@ -187,12 +191,12 @@ async function readFile(side) {
     try {
       text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     } catch {
-      throw new Error('Use a UTF-8 encoded file.');
+      throw new Error(messages.encoding);
     }
-    state.table = parseCSV(text);
+    state.table = parseCSV(text, locale);
   } catch (error) {
     if (source[side] !== state) return;
-    state.error = `${fileLabels[side]}. ${error.message || 'The selected file could not be read.'}`;
+    state.error = messages.fileError(fileLabels[side], error.message || messages.unreadable);
   } finally {
     if (source[side] === state) {
       state.reading = false;
@@ -252,9 +256,8 @@ function renderGroups() {
   groupRows.replaceChildren(fragment);
 
   const containsLongKeys = displayed.some(group => group.values.some(value => value.length > MAX_DISPLAYED_KEY_LENGTH));
-  const count = `Showing ${numberFormat.format(displayed.length)} of ${numberFormat.format(groups.length)} keys.`;
-  const previewNotice = ' Long values are shortened in this preview.';
-  groupSummary.textContent = groups.length ? count + (containsLongKeys ? previewNotice : '') : 'No keys in this view.';
+  const count = messages.groupCount(numberFormat.format(displayed.length), numberFormat.format(groups.length));
+  groupSummary.textContent = groups.length ? count + (containsLongKeys ? messages.shortened : '') : messages.noGroups;
 }
 
 function runAudit() {
@@ -263,7 +266,7 @@ function runAudit() {
   try {
     report = auditCSVJoin(source.left.table, source.right.table, pairControls.map(({ values }) => values));
   } catch (error) {
-    setStatus(error.message || 'The selected columns could not be audited.', true);
+    setStatus(messages.auditError(error.message), true);
     return;
   }
 
@@ -272,7 +275,7 @@ function runAudit() {
   renderGroups();
   results.hidden = false;
   downloadReport.disabled = false;
-  setStatus('Join audit complete.');
+  setStatus(messages.complete);
 }
 
 for (const side of sides) files[side].addEventListener('change', () => void readFile(side));
@@ -285,8 +288,8 @@ addPairButton.addEventListener('click', () => {
 });
 byId('load-sample').addEventListener('click', () => {
   resetInputs();
-  source.left = { ...newSource(), table: parseCSV(SAMPLE_LEFT), name: 'Sample orders' };
-  source.right = { ...newSource(), table: parseCSV(SAMPLE_RIGHT), name: 'Sample payments' };
+  source.left = { ...newSource(), table: parseCSV(SAMPLE_LEFT, locale), name: messages.sampleLeft };
+  source.right = { ...newSource(), table: parseCSV(SAMPLE_RIGHT, locale), name: messages.sampleRight };
   appendPair({ left: 'region', right: 'region' });
   appendPair({ left: 'order_id', right: 'order_ref' });
   updateForm();
@@ -314,7 +317,7 @@ downloadReport.addEventListener('click', () => {
   try {
     document.body.append(link);
     link.click();
-    reportStatus.textContent = 'Summary JSON prepared with counts only.';
+    reportStatus.textContent = messages.reportReady;
   } finally {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);

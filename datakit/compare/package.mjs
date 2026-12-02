@@ -8,5 +8,6 @@ await packageStandalone({
   modules: [
     { path: 'parse.mjs', from: './parse.mjs', exports: csvParserExports, entry: 'parseCSV' },
     { path: 'compare.mjs', from: './compare.mjs', exports: [['function', 'compareCSV']], entry: 'compareCSV' },
+    { path: 'messages.mjs', from: './messages.mjs', exports: [['const', 'compareMessages']], entry: 'compareMessages' },
   ],
 });

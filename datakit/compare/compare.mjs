@@ -1,32 +1,39 @@
-function indexRows(table, keyIndex, side) {
+const defaultDiagnostics = {
+  mismatchedColumns: 'The CSV files must have the same column names.',
+  missingKey: 'Choose a key column present in both files.',
+  blankKey: (side, row) => `${side} data row ${row} has a blank key.`,
+  duplicateKey: (side, row) => `${side} data row ${row} repeats an earlier key.`,
+};
+
+function indexRows(table, keyIndex, side, diagnostics) {
   const indexed = new Map();
   for (const [index, row] of table.rows.entries()) {
     const value = row[keyIndex];
     if (value.trim() === '') {
-      throw new Error(`${side} data row ${index + 1} has a blank key.`);
+      throw new Error(diagnostics.blankKey(side, index + 1));
     }
     if (indexed.has(value)) {
-      throw new Error(`${side} data row ${index + 1} repeats an earlier key.`);
+      throw new Error(diagnostics.duplicateKey(side, index + 1));
     }
     indexed.set(value, row);
   }
   return indexed;
 }
 
-export function compareCSV(before, after, key) {
+export function compareCSV(before, after, key, diagnostics = defaultDiagnostics) {
   const afterColumns = new Map(after.headers.map((name, index) => [name, index]));
   if (before.headers.length !== after.headers.length ||
       before.headers.some(name => !afterColumns.has(name))) {
-    throw new Error('The CSV files must have the same column names.');
+    throw new Error(diagnostics.mismatchedColumns);
   }
 
   const keyIndex = before.headers.indexOf(key);
   if (keyIndex < 0) {
-    throw new Error('Choose a key column present in both files.');
+    throw new Error(diagnostics.missingKey);
   }
 
-  const beforeRows = indexRows(before, keyIndex, 'Before');
-  const afterRows = indexRows(after, afterColumns.get(key), 'After');
+  const beforeRows = indexRows(before, keyIndex, 'Before', diagnostics);
+  const afterRows = indexRows(after, afterColumns.get(key), 'After', diagnostics);
   const columns = before.headers.map((name, index) => ({
     name,
     before: index,

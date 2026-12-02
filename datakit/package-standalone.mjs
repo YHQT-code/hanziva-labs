@@ -35,6 +35,7 @@ export async function packageStandalone({ sourceURL, usage, cssName, filename, m
   if (!canonical) throw new Error('The page needs an HTTPS canonical URL.');
   let html = markup.replace(/^[ \t]*<a\b[^>]*\bdata-hosted-only(?=\s|>)[^>]*>[^<]*<\/a>[ \t]*\n?/gm, '');
   if (/\bdata-hosted-only\b/.test(html)) throw new Error('Use a plain-text link for hosted-only content.');
+  html = html.replace(/^[ \t]*<link rel="alternate" hreflang="[A-Za-z-]+" href="https:\/\/[^"<>]+">[ \t]*\n?/gm, '');
   html = html.replace(/<a\b[^>]*>/gi, tag => tag.replace(/\bhref="([^"]*)"/i, (attribute, href) => {
     if (href.startsWith('#')) return attribute;
     const target = new URL(href.replaceAll('&amp;', '&'), canonical);

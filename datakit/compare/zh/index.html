@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="在浏览器中按共同的键列比较两份 CSV 文件，找出新增、删除和修改的行。保留前导零，无需上传文件。">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/">
+  <link rel="alternate" hreflang="en" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="CSV 对账工具 · DataKit">
+  <meta property="og:description" content="按共同的键列比对两份 CSV 文件，找出行和单元格的变化。文件始终留在浏览器中。">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-labs/datakit/compare/zh/">
+  <title>CSV 对账工具 · 按键列比较文件 · DataKit</title>
+  <link rel="stylesheet" href="../compare.css">
+  <script type="module" src="../app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到对账工具</a>
+  <header class="frame masthead">
+    <a class="brand" href="../../">DataKit</a>
+    <nav aria-label="项目链接">
+      <a href="../../join/zh/">CSV 合并预检</a>
+      <a href="../../">CSV 修复指南（英文）</a>
+      <a href="../../../">HANZIVA Labs</a>
+      <a data-hosted-only href="../" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+
+  <main class="frame" id="main">
+    <header class="intro">
+      <h1>CSV 对账工具</h1>
+      <p>按共同的键列比较两份 CSV，查找新增、删除和修改的行。即使行顺序不同也能对账，文件始终留在浏览器中。</p>
+      <a class="offline-link" data-hosted-only href="https://github.com/YHQT-code/hanziva-labs/releases/download/csv-compare-v0.2.0/datakit-csv-compare.html">下载离线 HTML（英文）</a>
+    </header>
+
+    <noscript><p class="notice">请启用 JavaScript，以便在浏览器中比较文件。</p></noscript>
+    <form class="workspace" id="compare-form" aria-labelledby="inputs-title">
+      <div class="workspace-header">
+        <h2 id="inputs-title">选择两份 CSV 文件</h2>
+        <button class="secondary" type="button" id="load-sample">载入样例</button>
+      </div>
+      <p class="limits" id="file-limits">使用逗号分隔的 UTF-8 CSV，每个文件最多 2 MiB、20,000 行数据和 100 列。</p>
+
+      <div class="file-pair">
+        <label class="file-slot">
+          <span class="file-label" id="before-label">旧版 CSV</span>
+          <span class="file-name" id="before-name">选择旧版文件</span>
+          <span class="file-action" aria-hidden="true">浏览</span>
+          <input type="file" id="before-file" accept=".csv,text/csv" aria-labelledby="before-label" aria-describedby="before-name file-limits">
+        </label>
+        <label class="file-slot">
+          <span class="file-label" id="after-label">新版 CSV</span>
+          <span class="file-name" id="after-name">选择新版文件</span>
+          <span class="file-action" aria-hidden="true">浏览</span>
+          <input type="file" id="after-file" accept=".csv,text/csv" aria-labelledby="after-label" aria-describedby="after-name file-limits">
+        </label>
+      </div>
+
+      <div class="comparison-controls">
+        <div class="key-field">
+          <label for="key-column">键列</label>
+          <select id="key-column" aria-describedby="key-help" disabled>
+            <option value="">请先选择两份 CSV 文件</option>
+          </select>
+        </div>
+        <div class="comparison-actions">
+          <button class="primary" type="submit" id="compare-button" disabled>开始对账</button>
+          <button class="plain" type="reset">清空</button>
+        </div>
+      </div>
+      <p class="key-help" id="key-help">两份文件的列名必须完全相同。每个文件中的键值必须唯一且非空。</p>
+      <p class="status" id="compare-status" role="status" aria-atomic="true">请选择本地文件或载入样例。</p>
+    </form>
+
+    <section class="results" id="compare-results" aria-labelledby="results-title" hidden>
+      <div class="results-header">
+        <h2 id="results-title">对账结果</h2>
+        <div class="result-filter">
+          <label for="status-filter">筛选行</label>
+          <select id="status-filter">
+            <option value="all">全部行</option>
+            <option value="added">新增</option>
+            <option value="removed">删除</option>
+            <option value="modified">修改</option>
+            <option value="unchanged">未变</option>
+          </select>
+        </div>
+      </div>
+      <dl class="result-counts" aria-label="行数统计">
+        <div class="count count-added"><dt>新增</dt><dd id="count-added">0</dd></div>
+        <div class="count count-removed"><dt>删除</dt><dd id="count-removed">0</dd></div>
+        <div class="count count-modified"><dt>修改</dt><dd id="count-modified">0</dd></div>
+        <div class="count count-unchanged"><dt>未变</dt><dd id="count-unchanged">0</dd></div>
+      </dl>
+      <div class="report-controls" role="group" aria-label="对账报告">
+        <div>
+          <p class="report-help" id="report-help">JSON 报告默认只包含各类行数。启用明细后会包含所有行，筛选条件只影响页面显示。</p>
+          <label class="report-option">
+            <input type="checkbox" id="include-report-details" aria-describedby="report-help" disabled>
+            <span>包含键值和发生变化的单元格值</span>
+          </label>
+        </div>
+        <button class="secondary" type="button" id="download-report" disabled>下载 JSON 报告</button>
+        <p class="report-status" id="report-status" role="status" aria-atomic="true"></p>
+      </div>
+      <table class="result-table">
+        <caption class="visually-hidden">按键值查看行差异</caption>
+        <thead>
+          <tr>
+            <th scope="col">键值</th>
+            <th scope="col">状态</th>
+            <th scope="col">变化的单元格</th>
+          </tr>
+        </thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+      <div class="pagination" role="group" aria-label="结果分页">
+        <button class="secondary" type="button" id="page-prev" disabled>上一页</button>
+        <button class="secondary" type="button" id="page-next" disabled>下一页</button>
+        <p id="page-summary" role="status" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <section class="matching" aria-labelledby="matching-title">
+      <h2 id="matching-title">匹配规则</h2>
+      <p>工具逐字比较单元格文本，因此 <code>00125</code> 与 <code>125</code> 是不同的键值。仅在新版文件中出现的行标记为新增，仅在旧版文件中出现的行标记为删除。键值相同而其他单元格发生变化时，该行标记为修改。</p>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <a href="../../">DataKit CSV 修复指南（英文）</a>
+    <a href="https://github.com/YHQT-code/hanziva-labs">在 GitHub 查看源码</a>
+  </footer>
+</body>
+</html>
